@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Accounting – Diploma Pengurusan Perniagaan | KV Kulim</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0a1628;--navy2:#122040;--navy3:#1a3060;
+  --gold:#f5a623;--gold2:#ffd166;--gold3:#ffe4a0;
+  --teal:#00b4c8;--teal2:#00d4c8;--teal-light:#e0f9fb;
+  --green:#22c55e;--green-light:#dcfce7;
+  --red:#ef4444;--red-light:#fee2e2;
+  --purple:#7c3aed;--purple-light:#ede9fe;
+  --blue:#3b82f6;--blue-light:#dbeafe;
+  --orange:#f97316;--orange-light:#ffedd5;
+  --bg:#f0f4ff;--surface:#fff;
+  --text:#0a1628;--muted:#64748b;
+  --border:#e2e8f0;
+  --radius:12px;--radius-lg:20px;
+  font-size:16px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+
+/* HEADER */
+header{background:var(--navy);color:#fff;padding:0;position:sticky;top:0;z-index:100;box-shadow:0 4px 24px rgba(0,0,0,.3)}
+.header-inner{display:flex;align-items:center;gap:16px;padding:12px 24px;max-width:1400px;margin:0 auto}
+.logo-badge{width:44px;height:44px;background:var(--gold);border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;color:var(--navy);flex-shrink:0}
+.header-text h1{font-size:15px;font-weight:700;letter-spacing:.3px}
+.header-text p{font-size:11px;color:var(--gold2);opacity:.9}
+nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+.nav-btn{background:transparent;border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.8);padding:5px 10px;border-radius:6px;cursor:pointer;font-size:11px;font-family:inherit;transition:all .2s}
+.nav-btn:hover,.nav-btn.active{background:var(--gold);color:var(--navy);border-color:var(--gold);font-weight:600}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy3) 60%,#1a4080 100%);color:#fff;padding:60px 24px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.hero h2{font-family:'Playfair Display',serif;font-size:clamp(28px,5vw,52px);margin-bottom:12px;position:relative}
+.hero h2 span{color:var(--gold)}
+.hero p{font-size:16px;opacity:.8;max-width:640px;margin:0 auto 28px;position:relative}
+.hero-stats{display:flex;gap:24px;justify-content:center;flex-wrap:wrap;position:relative}
+.hero-stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px 24px;text-align:center}
+.hero-stat strong{display:block;font-size:28px;font-weight:800;color:var(--gold)}
+.hero-stat span{font-size:12px;opacity:.7}
+
+/* LAYOUT */
+.app{display:grid;grid-template-columns:260px 1fr;max-width:1400px;margin:0 auto;gap:0;min-height:calc(100vh - 130px)}
+
+/* SIDEBAR */
+.sidebar{background:var(--surface);border-right:1px solid var(--border);padding:20px 0;overflow-y:auto;max-height:calc(100vh - 74px);position:sticky;top:74px}
+.sidebar-section{margin-bottom:4px}
+.topic-btn{width:100%;text-align:left;background:none;border:none;padding:10px 20px;cursor:pointer;font-family:inherit;font-size:13px;display:flex;align-items:center;gap:10px;transition:all .2s;border-left:3px solid transparent;color:var(--text)}
+.topic-btn:hover{background:#f8faff;color:var(--navy3)}
+.topic-btn.active{background:var(--blue-light);border-left-color:var(--blue);color:var(--navy);font-weight:600}
+.topic-icon{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.topic-num{font-size:10px;font-weight:700;background:var(--navy);color:var(--gold);border-radius:4px;padding:2px 5px;flex-shrink:0}
+
+/* CONTENT */
+.content{padding:32px;overflow-y:auto}
+.topic-page{display:none}
+.topic-page.active{display:block}
+
+/* TOPIC HEADER */
+.topic-header{background:linear-gradient(135deg,var(--navy) 0%,var(--navy3) 100%);color:#fff;border-radius:var(--radius-lg);padding:32px;margin-bottom:28px;position:relative;overflow:hidden}
+.topic-header::after{content:attr(data-icon);position:absolute;right:24px;bottom:-10px;font-size:80px;opacity:.1}
+.topic-header .badge{background:var(--gold);color:var(--navy);font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;display:inline-block;margin-bottom:10px}
+.topic-header h2{font-family:'Playfair Display',serif;font-size:28px;margin-bottom:8px}
+.topic-header p{opacity:.8;font-size:14px}
+
+/* TABS */
+.tab-bar{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap}
+.tab{background:var(--surface);border:1px solid var(--border);color:var(--muted);padding:8px 18px;border-radius:30px;cursor:pointer;font-size:13px;font-family:inherit;transition:all .2s;font-weight:500}
+.tab:hover{border-color:var(--blue);color:var(--blue)}
+.tab.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tab-content{display:none}
+.tab-content.active{display:block}
+
+/* CARDS */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;margin-bottom:20px}
+.card h3{font-size:17px;font-weight:700;margin-bottom:12px;color:var(--navy);display:flex;align-items:center;gap:8px}
+.card h3 .icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px}
+.info-box{border-radius:var(--radius);padding:16px 20px;margin:12px 0}
+.info-box.blue{background:var(--blue-light);border-left:4px solid var(--blue)}
+.info-box.green{background:var(--green-light);border-left:4px solid var(--green)}
+.info-box.gold{background:#fff9e6;border-left:4px solid var(--gold)}
+.info-box.red{background:var(--red-light);border-left:4px solid var(--red)}
+.info-box.purple{background:var(--purple-light);border-left:4px solid var(--purple)}
+.info-box h4{font-size:13px;font-weight:700;margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px}
+
+/* DEFINITION BOX */
+.def-box{background:var(--navy);color:#fff;border-radius:var(--radius-lg);padding:24px 28px;margin:16px 0}
+.def-box .def-label{font-size:11px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.def-box p{font-size:15px;line-height:1.7;opacity:.9}
+
+/* ACCOUNT TABLE */
+.account-table{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0}
+.account-table th{background:var(--navy);color:#fff;padding:10px 14px;text-align:left;font-weight:600}
+.account-table td{padding:9px 14px;border-bottom:1px solid var(--border)}
+.account-table tr:hover td{background:#f8faff}
+.account-table .debit{color:var(--green);font-weight:600}
+.account-table .credit{color:var(--red);font-weight:600}
+.account-table tfoot td{background:#f0f4ff;font-weight:700;border-top:2px solid var(--navy)}
+
+/* T-ACCOUNT */
+.t-account{border:2px solid var(--navy);border-radius:8px;overflow:hidden;margin:12px 0}
+.t-account-header{background:var(--navy);color:#fff;text-align:center;padding:8px;font-weight:700;font-size:14px}
+.t-account-body{display:grid;grid-template-columns:1fr 1fr}
+.t-account-side{padding:12px}
+.t-account-side:first-child{border-right:2px solid var(--navy)}
+.t-account-side h4{font-size:12px;font-weight:700;text-align:center;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+.t-account-side h4.dr{color:var(--green)}
+.t-account-side h4.cr{color:var(--red)}
+.t-row{display:flex;justify-content:space-between;font-size:13px;padding:3px 0}
+
+/* DOCUMENT TEMPLATE */
+.doc-template{border:2px solid var(--navy);border-radius:12px;overflow:hidden;margin:16px 0;font-size:13px}
+.doc-header{background:var(--navy);color:#fff;padding:14px 20px}
+.doc-header h4{font-size:16px;font-weight:700}
+.doc-header p{opacity:.7;font-size:12px}
+.doc-body{padding:20px;background:#fffef5}
+.doc-field{display:flex;margin-bottom:8px;align-items:flex-start;gap:8px}
+.doc-field label{width:140px;flex-shrink:0;color:var(--muted);font-size:12px;font-weight:600;text-transform:uppercase;padding-top:2px}
+.doc-field span{flex:1;border-bottom:1px solid var(--border);padding:2px 0;min-height:22px}
+.doc-table-section{margin-top:16px}
+.doc-total{background:#f0f4ff;padding:8px 20px;display:flex;justify-content:flex-end;gap:32px;font-weight:700;border-top:2px solid var(--navy)}
+
+/* CYCLE VISUAL */
+.cycle-container{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;padding:20px 0}
+.cycle-step{background:var(--navy);color:#fff;border-radius:10px;padding:12px 16px;text-align:center;font-size:12px;font-weight:600;min-width:110px}
+.cycle-step .step-num{background:var(--gold);color:var(--navy);border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;margin:0 auto 6px}
+.cycle-arrow{font-size:20px;color:var(--navy3);font-weight:700}
+
+/* GRID */
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+
+/* QUIZ */
+.quiz-container{background:var(--surface);border-radius:var(--radius-lg);border:1px solid var(--border);overflow:hidden}
+.quiz-header{background:var(--navy);color:#fff;padding:20px 24px;display:flex;align-items:center;justify-content:space-between}
+.quiz-progress{background:rgba(255,255,255,.2);border-radius:20px;height:6px;flex:1;margin:0 16px;overflow:hidden}
+.quiz-progress-fill{background:var(--gold);height:100%;border-radius:20px;transition:width .4s ease}
+.question-block{padding:28px 24px}
+.question-text{font-size:17px;font-weight:600;margin-bottom:20px;line-height:1.5}
+.options{display:flex;flex-direction:column;gap:10px}
+.option{background:#f8faff;border:2px solid var(--border);border-radius:10px;padding:14px 18px;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:12px;font-size:14px}
+.option:hover{border-color:var(--blue);background:var(--blue-light)}
+.option.selected{border-color:var(--blue);background:var(--blue-light)}
+.option.correct{border-color:var(--green);background:var(--green-light)}
+.option.wrong{border-color:var(--red);background:var(--red-light)}
+.option-letter{width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
+.quiz-nav{display:flex;gap:12px;padding:0 24px 24px;justify-content:space-between;align-items:center}
+.btn{background:var(--navy);color:#fff;border:none;border-radius:8px;padding:10px 22px;font-size:14px;font-family:inherit;font-weight:600;cursor:pointer;transition:all .2s}
+.btn:hover{opacity:.85}
+.btn.outline{background:transparent;border:2px solid var(--navy);color:var(--navy)}
+.btn.gold{background:var(--gold);color:var(--navy)}
+.score-display{text-align:center;padding:40px 24px}
+.score-circle{width:120px;height:120px;border-radius:50%;background:linear-gradient(135deg,var(--navy),var(--navy3));color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 20px;border:4px solid var(--gold)}
+.score-circle .big{font-size:36px;font-weight:800}
+
+/* CROSSWORD */
+.crossword-grid{display:inline-grid;gap:2px;background:var(--navy);padding:2px;border-radius:4px}
+.cw-cell{width:36px;height:36px;background:var(--surface);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;position:relative;cursor:text}
+.cw-cell.black{background:var(--navy)}
+.cw-cell input{width:100%;height:100%;border:none;text-align:center;font-size:14px;font-weight:700;background:transparent;font-family:inherit;outline:none;text-transform:uppercase}
+.cw-cell input.correct{background:var(--green-light);color:var(--green)}
+.cw-cell input.wrong{background:var(--red-light);color:var(--red)}
+.cw-num{position:absolute;top:1px;left:2px;font-size:8px;font-weight:700;color:var(--muted);line-height:1}
+.clues{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px;font-size:13px}
+.clue-item{display:flex;gap:8px;margin-bottom:6px}
+.clue-num{font-weight:700;color:var(--navy);min-width:24px}
+
+/* MATCHING */
+.matching-container{position:relative}
+.matching-cols{display:grid;grid-template-columns:1fr 1fr;gap:40px;position:relative}
+.match-item{background:var(--surface);border:2px solid var(--border);border-radius:10px;padding:12px 16px;margin-bottom:10px;cursor:pointer;transition:all .2s;font-size:13px;position:relative}
+.match-item:hover{border-color:var(--blue)}
+.match-item.selected{border-color:var(--blue);background:var(--blue-light)}
+.match-item.matched{border-color:var(--green);background:var(--green-light)}
+.match-dot{width:14px;height:14px;border-radius:50%;background:var(--navy);position:absolute;top:50%;transform:translateY(-50%)}
+.match-dot.left{right:-7px}
+.match-dot.right{left:-7px}
+svg.lines{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+
+/* CONCEPT PILLS */
+.concept-grid{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.pill{background:var(--navy);color:#fff;border-radius:30px;padding:8px 16px;font-size:13px;font-weight:500;display:flex;align-items:center;gap:6px}
+.pill.gold{background:var(--gold);color:var(--navy)}
+.pill.teal{background:var(--teal);color:#fff}
+.pill.green{background:var(--green);color:#fff}
+
+/* ANIMATIONS */
+@keyframes fadeInUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+.animate-in{animation:fadeInUp .4s ease both}
+.pulse{animation:pulse 2s infinite}
+
+/* FORMULA BOX */
+.formula{background:linear-gradient(135deg,#1a3060,#0a1628);color:#fff;border-radius:12px;padding:20px 24px;text-align:center;margin:12px 0}
+.formula .eq{font-family:'Playfair Display',serif;font-size:20px;color:var(--gold)}
+.formula p{font-size:12px;opacity:.7;margin-top:6px}
+
+/* LEDGER */
+.ledger-wrapper{overflow-x:auto}
+.ledger{width:100%;border-collapse:collapse;min-width:500px}
+.ledger th{background:var(--navy3);color:#fff;padding:8px 12px;font-size:12px;font-weight:600;text-align:center}
+.ledger td{border:1px solid var(--border);padding:7px 12px;font-size:13px}
+.ledger .acc-title{background:var(--navy);color:var(--gold);text-align:center;font-weight:700;font-size:14px}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:#f0f4ff}
+::-webkit-scrollbar-thumb{background:var(--navy3);border-radius:3px}
+
+/* MOBILE */
+@media(max-width:768px){
+  .app{grid-template-columns:1fr}
+  .sidebar{display:none}
+  nav{display:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo-badge">A</div>
+    <div class="header-text">
+      <h1>Perakaunan – Diploma Pengurusan Perniagaan</h1>
+      <p>Kolej Vokasional Kulim &nbsp;|&nbsp; Interactive Learning Platform</p>
+    </div>
+    <nav id="topNav"></nav>
+  </div>
+</header>
+
+<section class="hero">
+  <h2>Master <span>Accounting</span> with Confidence</h2>
+  <p>An interactive, visual, and exam-ready learning experience designed specifically for KV Kulim students.</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><strong>11</strong><span>Topics</span></div>
+    <div class="hero-stat"><strong>110+</strong><span>Quiz Questions</span></div>
+    <div class="hero-stat"><strong>11</strong><span>Crosswords</span></div>
+    <div class="hero-stat"><strong>100%</strong><span>Syllabus Coverage</span></div>
+  </div>
+</section>
+
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="content" id="mainContent"></main>
+</div>
+
+<script>
+// ============================================================
+// DATA
+// ============================================================
+const TOPICS = [
+  {id:'t1',num:'1.0',icon:'📚',color:'#3b82f6',title:'Introduction to Accounting',sub:'Definition, Concepts & Cycle'},
+  {id:'t2',num:'2.0',icon:'💵',color:'#22c55e',title:'Preparing Cash Book',sub:'Format, Vouchers & Documents'},
+  {id:'t3',num:'3.0',icon:'🛒',color:'#f97316',title:'Sales System',sub:'Cash, Credit & Returns'},
+  {id:'t4',num:'4.0',icon:'📦',color:'#8b5cf6',title:'Purchase System',sub:'Cash, Credit & Returns'},
+  {id:'t5',num:'5.0',icon:'📒',color:'#06b6d4',title:'Ledger',sub:'Types & Double-Entry System'},
+  {id:'t6',num:'6.0',icon:'🔚',color:'#ec4899',title:'Closing the Recording Period',sub:'First Journal & General Ledger'},
+  {id:'t7',num:'7.0',icon:'⚖️',color:'#eab308',title:'Trial Balance',sub:'General Ledger & Procedures'},
+  {id:'t8',num:'8.0',icon:'📊',color:'#10b981',title:'Income Statement Components',sub:'Net Sales, COGS & Expenses'},
+  {id:'t9',num:'9.0',icon:'💹',color:'#6366f1',title:'Unadjusted Income Statement',sub:'Gross & Net Profit'},
+  {id:'t10',num:'10.0',icon:'🔧',color:'#f43f5e',title:'Account Adjustments',sub:'Accruals, Bad Debts & Depreciation'},
+  {id:'t11',num:'11.0',icon:'🏦',color:'#0891b2',title:'Balance Sheet',sub:'Assets, Liabilities & Equity'},
+];
+
+// Quiz data per topic
+const QUIZZES = {
+  t1:[
+    {q:"What is the primary purpose of accounting?",opts:["To file taxes only","To record, classify and summarize financial transactions","To manage payroll","To audit companies"],ans:1},
+    {q:"Which of the following is an INTERNAL user of accounting information?",opts:["Creditors","Government","Management","Banks"],ans:2},
+    {q:"Which accounting body is the main professional body in Malaysia?",opts:["ACCA","MICPA","MIA (Malaysian Institute of Accountants)","CPA Australia"],ans:2},
+    {q:"The accounting concept that assumes a business will continue indefinitely is:",opts:["Matching concept","Going concern concept","Consistency concept","Prudence concept"],ans:1},
+    {q:"Which concept states that expenses should be matched with the revenue they help generate?",opts:["Going concern","Accrual","Matching concept","Materiality"],ans:2},
+    {q:"The first step in the accounting cycle is:",opts:["Preparing financial statements","Journalising transactions","Identifying and analysing transactions","Posting to ledger"],ans:2},
+    {q:"External users of accounting information include:",opts:["Directors","Managers","Investors and creditors","Department heads"],ans:2},
+    {q:"Which field of accounting focuses on providing information to external parties?",opts:["Management accounting","Financial accounting","Cost accounting","Forensic accounting"],ans:1},
+    {q:"The concept that requires recording expenses when incurred, not when paid, is:",opts:["Cash basis","Accrual basis","Matching basis","Historical cost"],ans:1},
+    {q:"A trial balance is prepared to:",opts:["Calculate tax","Check the arithmetic accuracy of ledger entries","Prepare payroll","Record transactions"],ans:1},
+  ],
+  t2:[
+    {q:"A cash book is used to record:",opts:["Only credit transactions","All cash receipts and payments","Only bank transactions","All sales"],ans:1},
+    {q:"Which side of the cash book records receipts?",opts:["Credit side","Right side","Debit side","Both sides"],ans:2},
+    {q:"A receipt voucher is issued when:",opts:["Goods are purchased","Cash is received","A cheque is written","Goods are returned"],ans:1},
+    {q:"A payment voucher is prepared when:",opts:["Cash is received","Goods are sold","Cash is paid out","Revenue is earned"],ans:2},
+    {q:"The petty cash book records:",opts:["Large cash transactions","Small everyday expenses","Bank deposits","Credit sales"],ans:1},
+    {q:"Which document authorises a cash payment?",opts:["Receipt voucher","Sales invoice","Payment voucher","Delivery order"],ans:2},
+    {q:"The balance in a cash book represents:",opts:["Total sales","Cash and bank balance","Total expenses","Net profit"],ans:1},
+    {q:"Bank charges appear on which side of the cash book?",opts:["Debit side","Credit side","Both sides","Neither side"],ans:1},
+    {q:"A contra entry in a cash book involves:",opts:["Only the bank column","Only the cash column","Both cash and bank columns","Neither"],ans:2},
+    {q:"A three-column cash book has columns for:",opts:["Cash, bank, and discount","Date, narration, amount","Debit, credit, balance","Cash, credit, tax"],ans:0},
+  ],
+  t3:[
+    {q:"Cash sales occur when payment is received:",opts:["After 30 days","At the time of sale","On credit terms","After delivery"],ans:1},
+    {q:"Which document is issued for cash sales?",opts:["Credit note","Cash receipt / receipt","Purchase order","Delivery note"],ans:1},
+    {q:"Credit sales are recorded in the:",opts:["Cash book","Sales day book","Petty cash book","General journal"],ans:1},
+    {q:"A sales invoice is a document sent by:",opts:["The buyer to the seller","The seller to the buyer","The bank to the seller","The auditor"],ans:1},
+    {q:"Sales returns are also called:",opts:["Returns inwards","Returns outwards","Purchase returns","Carriage inwards"],ans:0},
+    {q:"A credit note is issued to the customer when:",opts:["They pay early","Goods are returned by the customer","Extra goods are sent","A payment is made"],ans:1},
+    {q:"Which book records sales returns?",opts:["Sales day book","Returns inwards book","Purchase day book","Cash book"],ans:1},
+    {q:"Trade discount is deducted:",opts:["In the ledger","On the invoice before recording","After posting","In the trial balance"],ans:1},
+    {q:"A delivery order is used to:",opts:["Record payment","Confirm goods sent","Calculate tax","Record returns"],ans:1},
+    {q:"Credit sales increase:",opts:["Cash at bank","Trade receivables (debtors)","Trade payables","Inventory directly"],ans:1},
+  ],
+  t4:[
+    {q:"Cash purchases are recorded in the:",opts:["Purchase day book","Cash book","Sales day book","General ledger only"],ans:1},
+    {q:"A purchase order is prepared by:",opts:["The seller","The bank","The buyer","The auditor"],ans:2},
+    {q:"Credit purchases are recorded in the:",opts:["Cash book","Purchase day book","Petty cash book","Returns book"],ans:1},
+    {q:"Purchase returns are also called:",opts:["Returns inwards","Returns outwards","Sales returns","Carriage outwards"],ans:1},
+    {q:"A debit note is sent to the supplier when:",opts:["Goods are received","Goods are returned to the supplier","Payment is made","A discount is given"],ans:1},
+    {q:"Which document accompanies goods received from a supplier?",opts:["Sales invoice","Delivery note / goods received note","Credit note","Receipt voucher"],ans:1},
+    {q:"The purchase day book records:",opts:["All purchases","Only credit purchases","Only cash purchases","Purchase returns"],ans:1},
+    {q:"Goods returned to suppliers reduce:",opts:["Trade receivables","Trade payables (creditors)","Cash at bank","Sales revenue"],ans:1},
+    {q:"Which of these is NOT a source document for purchases?",opts:["Purchase invoice","Debit note","Delivery note","Sales receipt issued to a customer"],ans:3},
+    {q:"Trade payables increase when:",opts:["Goods are purchased on credit","Cash is paid","Goods are returned","Discounts are received"],ans:0},
+  ],
+  t5:[
+    {q:"A ledger is a book that contains:",opts:["Source documents","Individual accounts for all items","Bank statements","Payroll records"],ans:1},
+    {q:"In the double-entry system, every transaction affects:",opts:["One account","Two or more accounts","Only the cash account","The bank account only"],ans:1},
+    {q:"The rule for asset accounts is:",opts:["Debit decreases, Credit increases","Debit increases, Credit decreases","Both increase on debit","Both increase on credit"],ans:1},
+    {q:"The sales ledger contains accounts for:",opts:["Suppliers","Customers (debtors)","Expenses","Fixed assets"],ans:1},
+    {q:"The purchases ledger (bought ledger) contains accounts for:",opts:["Customers","Suppliers (creditors)","Revenue","Assets"],ans:1},
+    {q:"Which ledger contains all accounts that are not in the sales or purchases ledger?",opts:["Nominal ledger","General ledger","Both B and A","Sales ledger"],ans:2},
+    {q:"Debit entries are recorded on the:",opts:["Right side of the account","Left side of the account","Bottom of the account","Top of the account"],ans:1},
+    {q:"The accounting equation is:",opts:["Assets = Liabilities − Capital","Assets = Capital + Liabilities","Liabilities = Assets + Capital","Capital = Assets + Liabilities"],ans:1},
+    {q:"A liability account increases on the:",opts:["Debit side","Credit side","Both sides","Neither side"],ans:1},
+    {q:"Revenue accounts are closed by:",opts:["Debiting them","Crediting them","Ignoring them","Moving to assets"],ans:0},
+  ],
+  t6:[
+    {q:"The closing journal entry for revenue accounts involves:",opts:["Debiting revenue, crediting profit & loss","Crediting revenue, debiting cash","Debiting expenses","No entry needed"],ans:0},
+    {q:"The first journal is also known as the:",opts:["Cash book","General journal","Sales day book","Ledger"],ans:1},
+    {q:"Closing entries transfer balances to the:",opts:["Trial balance","Cash book","Trading and Profit & Loss account","Source documents"],ans:2},
+    {q:"After closing entries, revenue accounts have a balance of:",opts:["Their original balance","Zero","The net profit","The gross profit"],ans:1},
+    {q:"Posting means transferring data from the journal to the:",opts:["Trial balance","Ledger","Balance sheet","Cash book"],ans:1},
+    {q:"Which of these is posted to the Profit & Loss account?",opts:["Opening stock","Trade receivables","Net expenses and revenues","Fixed assets"],ans:2},
+    {q:"A closing entry for expenses involves:",opts:["Debit expense, Credit P&L","Credit expense, Debit P&L","Debit cash, Credit expense","No entries"],ans:1},
+    {q:"The general ledger is updated by:",opts:["Posting journal entries","Writing source documents","Preparing invoices","Issuing receipts"],ans:0},
+    {q:"Which account is NOT closed at the end of a period?",opts:["Sales account","Purchases account","Trade receivables (debtors)","Rent expense"],ans:2},
+    {q:"The purpose of closing entries is to:",opts:["Record new transactions","Reset temporary accounts to zero","Calculate VAT","Issue dividends"],ans:1},
+  ],
+  t7:[
+    {q:"A trial balance lists:",opts:["All assets only","Debit and credit balances of all ledger accounts","Cash transactions only","Revenue and expenses only"],ans:1},
+    {q:"If the trial balance agrees, it means:",opts:["No errors exist","Arithmetic is correct","Fraud is absent","Tax is correct"],ans:1},
+    {q:"Assets typically appear on which side of the trial balance?",opts:["Credit side","Debit side","Both sides","Neither side"],ans:1},
+    {q:"Revenue accounts appear on which side of the trial balance?",opts:["Debit side","Credit side","Both sides","Neither"],ans:1},
+    {q:"Which error is NOT revealed by a trial balance?",opts:["Adding error in ledger","Error of omission","Arithmetic mistake","Casting error"],ans:1},
+    {q:"The closing balance of an account is extracted to:",opts:["The cash book","The trial balance","The journal","Source documents"],ans:1},
+    {q:"A debit balance on the drawings account means the owner:",opts:["Invested more","Withdrew money from the business","Earned profit","Paid a liability"],ans:1},
+    {q:"Accumulated depreciation appears on the trial balance as a:",opts:["Debit balance","Credit balance","Not listed","Revenue item"],ans:1},
+    {q:"Which of these is a debit balance account?",opts:["Capital","Sales","Trade payables","Inventory"],ans:3},
+    {q:"The trial balance is prepared:",opts:["Daily","Monthly or at year end","Weekly","Only for tax purposes"],ans:1},
+  ],
+  t8:[
+    {q:"Net Sales = Gross Sales −",opts:["Purchases","Sales returns + discounts allowed","Cost of goods sold","Operating expenses"],ans:1},
+    {q:"Cost of Goods Sold = Opening Stock + Net Purchases −",opts:["Closing stock","Sales","Revenue","Expenses"],ans:0},
+    {q:"Net Purchases = Gross Purchases −",opts:["Sales returns","Purchase returns + discounts received","Carriage outwards","Drawings"],ans:1},
+    {q:"Gross Profit = Net Sales −",opts:["Net profit","Cost of Goods Sold","Total expenses","Net purchases"],ans:1},
+    {q:"Carriage inwards is added to:",opts:["Expenses","Purchases to calculate COGS","Revenue","Fixed assets"],ans:1},
+    {q:"Which of these is a revenue income?",opts:["Sale of machinery","Discount received","Bank interest received","All of the above"],ans:3},
+    {q:"Operating expenses appear in which section of the income statement?",opts:["Trading account","Profit & Loss account","Balance sheet","Trial balance"],ans:1},
+    {q:"Discount allowed is a:",opts:["Revenue item","Revenue expense","Capital expense","Asset"],ans:1},
+    {q:"Carriage outwards is classified as:",opts:["An addition to purchases","A selling expense in P&L","A reduction from sales","A capital expense"],ans:1},
+    {q:"Net Profit = Gross Profit +",opts:["Total expenses","Other income − Total expenses","Cost of goods sold","Drawings"],ans:1},
+  ],
+  t9:[
+    {q:"Gross Profit is calculated in the:",opts:["Profit & Loss account","Trading account","Balance sheet","Trial balance"],ans:1},
+    {q:"If Net Sales = RM80,000 and COGS = RM50,000, Gross Profit is:",opts:["RM130,000","RM30,000","RM50,000","RM80,000"],ans:1},
+    {q:"Net Profit is calculated in the:",opts:["Trading account","Profit & Loss account","Balance sheet","Cash book"],ans:1},
+    {q:"If Gross Profit = RM30,000 and Expenses = RM12,000, Net Profit is:",opts:["RM42,000","RM18,000","RM12,000","RM30,000"],ans:1},
+    {q:"A net loss occurs when:",opts:["Revenue exceeds expenses","Expenses exceed gross profit","Assets exceed liabilities","Sales exceed purchases"],ans:1},
+    {q:"Opening stock appears in the income statement as:",opts:["A deduction","An addition to purchases","A revenue item","An expense"],ans:1},
+    {q:"Closing stock is shown as a:",opts:["Deduction from purchases in COGS section","Revenue item","Liability","Capital item"],ans:0},
+    {q:"Which of these is NOT included in the trading account?",opts:["Sales","Opening stock","Salaries expense","Closing stock"],ans:2},
+    {q:"Gross loss occurs when:",opts:["COGS exceeds Net Sales","Net Sales exceed COGS","Expenses exceed income","Revenue is zero"],ans:0},
+    {q:"The Income Statement shows a company's performance over:",opts:["A specific date","A period of time","A single transaction","The life of the company"],ans:1},
+  ],
+  t10:[
+    {q:"Accrued expenses are expenses that are:",opts:["Paid in advance","Incurred but not yet paid","Not relevant","Paid and recorded"],ans:1},
+    {q:"Prepaid expenses are shown in the balance sheet as:",opts:["A liability","A current asset","An expense","Capital"],ans:1},
+    {q:"Bad debts are debts that are:",opts:["Owed by the business","Unlikely to be collected","Very large","Paid early"],ans:1},
+    {q:"Provision for doubtful debts is created to:",opts:["Increase profit","Anticipate potential bad debts","Reduce tax","Record sales"],ans:1},
+    {q:"Under the straight-line method, depreciation is:",opts:["Higher in early years","Equal every year","Based on usage","Random"],ans:1},
+    {q:"Under the diminishing balance method, depreciation is:",opts:["Equal every year","Higher in early years and decreasing","Lower in early years","Based on production"],ans:1},
+    {q:"Accrued revenue is revenue:",opts:["Received in advance","Earned but not yet received","Paid to suppliers","Capital received"],ans:1},
+    {q:"Deferred (prepaid) revenue is shown as a:",opts:["Current asset","Current liability","Revenue","Expense"],ans:1},
+    {q:"Recovered bad debts are:",opts:["A capital receipt","A revenue receipt / other income","An expense","A liability"],ans:1},
+    {q:"Capital expenditure is expenditure that:",opts:["Provides benefit for one period","Creates or improves a long-term asset","Is recorded as an expense","Reduces revenue"],ans:1},
+  ],
+  t11:[
+    {q:"A balance sheet shows a company's financial position:",opts:["Over a period","At a specific date","For future projections","Over five years"],ans:1},
+    {q:"Non-current assets are assets held for:",opts:["Less than one year","More than one year","Only for resale","For immediate use"],ans:1},
+    {q:"Current assets include:",opts:["Land and buildings","Machinery","Inventory and trade receivables","Long-term investments"],ans:2},
+    {q:"Working Capital = Current Assets −",opts:["Non-current assets","Current liabilities","Total liabilities","Capital"],ans:1},
+    {q:"Owner's Equity = Assets −",opts:["Revenue","Liabilities","Expenses","Capital introduced"],ans:1},
+    {q:"Accumulated depreciation is deducted from:",opts:["Current assets","Non-current assets","Liabilities","Capital"],ans:1},
+    {q:"Trade payables are classified as:",opts:["Non-current assets","Non-current liabilities","Current liabilities","Capital"],ans:2},
+    {q:"If Current Assets = RM40,000 and Current Liabilities = RM15,000, Working Capital is:",opts:["RM55,000","RM25,000","RM15,000","RM40,000"],ans:1},
+    {q:"A bank overdraft is a:",opts:["Non-current asset","Current asset","Current liability","Long-term liability"],ans:2},
+    {q:"The balance sheet must always balance because of:",opts:["The matching concept","The accounting equation A = L + OE","Double-entry system","Going concern"],ans:1},
+  ],
+};
+
+// Crossword data
+const CROSSWORDS = {
+  t1:{
+    title:"Accounting Fundamentals",
+    grid:[
+      ['A','C','C','O','U','N','T','I','N','G'],
+      [' ',' ',' ',' ',' ',' ',' ','N',' ',' '],
+      [' ','A','S','S','E','T',' ','T',' ',' '],
+      [' ',' ',' ',' ',' ',' ',' ','E',' ',' '],
+      ['L','E','D','G','E','R',' ','R',' ',' '],
+      [' ',' ',' ',' ',' ',' ',' ','N',' ',' '],
+      [' ','D','E','B','I','T',' ','A',' ',' '],
+      [' ',' ',' ',' ',' ',' ',' ','L',' ',' '],
+    ],
+    across:[
+      {num:1,clue:"The process of recording financial transactions",row:0,col:0,len:10},
+      {num:2,clue:"Resources owned by a business",row:2,col:1,len:5},
+      {num:3,clue:"Book containing individual accounts",row:4,col:0,len:6},
+      {num:4,clue:"Left side entry in double-entry",row:6,col:1,len:5},
+    ],
+    down:[
+      {num:5,clue:"Increases in equity from business activities",row:0,col:7,len:8},
+    ]
+  }
+};
+
+// Matching exercises per topic
+const MATCHING = {
+  t1:{
+    title:"Match the Term to its Definition",
+    pairs:[
+      {term:"Asset",def:"Resource owned by the business"},
+      {term:"Liability",def:"Amount owed by the business"},
+      {term:"Capital",def:"Owner's investment in the business"},
+      {term:"Revenue",def:"Income earned from business activities"},
+      {term:"Expense",def:"Cost incurred to earn revenue"},
+    ]
+  },
+  t5:{
+    title:"Match Account Types to Ledger",
+    pairs:[
+      {term:"Trade Receivables",def:"Sales Ledger"},
+      {term:"Trade Payables",def:"Purchases Ledger"},
+      {term:"Rent Expense",def:"General Ledger"},
+      {term:"Machinery",def:"General Ledger (Fixed Assets)"},
+      {term:"Sales Revenue",def:"General Ledger (Nominal)"},
+    ]
+  }
+};
+
+// ============================================================
+// CONTENT GENERATORS
+// ============================================================
+
+function topicContent(id){
+  switch(id){
+    case 't1': return contentT1();
+    case 't2': return contentT2();
+    case 't3': return contentT3();
+    case 't4': return contentT4();
+    case 't5': return contentT5();
+    case 't6': return contentT6();
+    case 't7': return contentT7();
+    case 't8': return contentT8();
+    case 't9': return contentT9();
+    case 't10': return contentT10();
+    case 't11': return contentT11();
+    default: return '<p>Content coming soon.</p>';
+  }
+}
+
+function contentT1(){
+  return `
+  <div class="grid-2 animate-in">
+    <div class="def-box">
+      <div class="def-label">📖 Definition</div>
+      <p><strong>Accounting</strong> is the systematic process of <em>identifying, recording, classifying, summarising, reporting, and interpreting</em> financial information to enable informed decisions by users.</p>
+    </div>
+    <div class="card" style="border-left:4px solid #3b82f6">
+      <h3>🎯 Purpose of Accounting</h3>
+      <ul style="font-size:14px;line-height:2;padding-left:18px">
+        <li>Record all business transactions accurately</li>
+        <li>Determine profit or loss for a period</li>
+        <li>Show the financial position of the business</li>
+        <li>Help management make informed decisions</li>
+        <li>Satisfy legal and regulatory requirements</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card animate-in">
+    <h3>👥 Users of Accounting Information</h3>
+    <div class="grid-2" style="margin-top:12px">
+      <div class="info-box blue"><h4>🏢 Internal Users</h4>
+        <p style="font-size:13px">• <strong>Management</strong> – for planning & control<br>• <strong>Employees</strong> – job security & salaries<br>• <strong>Board of Directors</strong> – strategic decisions</p>
+      </div>
+      <div class="info-box green"><h4>🌍 External Users</h4>
+        <p style="font-size:13px">• <strong>Investors</strong> – return on investment<br>• <strong>Creditors/Banks</strong> – lending decisions<br>• <strong>Government (LHDN/SSM)</strong> – tax & regulation<br>• <strong>Customers</strong> – business stability</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card animate-in">
+    <h3>🏛️ Accounting Fields & Professional Bodies in Malaysia</h3>
+    <div class="grid-3" style="margin-top:12px">
+      ${[
+        {f:"Financial Accounting",d:"Reports for external users; governed by MFRS"},
+        {f:"Management Accounting",d:"Internal planning, budgeting & control"},
+        {f:"Cost Accounting",d:"Analyse production & operation costs"},
+        {f:"Tax Accounting",d:"Tax compliance & planning (LHDN)"},
+        {f:"Auditing",d:"Verify financial records independently"},
+        {f:"Forensic Accounting",d:"Investigate fraud & financial crimes"},
+      ].map(x=>`<div class="info-box blue" style="margin:0"><h4>${x.f}</h4><p style="font-size:13px">${x.d}</p></div>`).join('')}
+    </div>
+    <div class="info-box gold" style="margin-top:16px">
+      <h4>🇲🇾 Professional Bodies</h4>
+      <p style="font-size:13px"><strong>MIA</strong> – Malaysian Institute of Accountants (main regulatory body) &nbsp;|&nbsp; <strong>MICPA</strong> – Malaysian Institute of Certified Public Accountants &nbsp;|&nbsp; <strong>ACCA</strong> – Association of Chartered Certified Accountants &nbsp;|&nbsp; <strong>CIMA</strong> – Chartered Institute of Management Accountants &nbsp;|&nbsp; <strong>ICAEW</strong> – Institute of Chartered Accountants in England & Wales</p>
+    </div>
+  </div>
+
+  <div class="card animate-in">
+    <h3>📐 Accounting Concepts & Principles</h3>
+    <div class="grid-2" style="margin-top:12px">
+      ${[
+        {n:"Going Concern",d:"Business will continue indefinitely unless evidence otherwise"},
+        {n:"Accrual Basis",d:"Record transactions when they occur, not when cash moves"},
+        {n:"Matching Concept",d:"Match expenses with revenue in the same period"},
+        {n:"Consistency",d:"Use same methods period to period"},
+        {n:"Prudence (Conservatism)",d:"Recognise losses immediately; record profits only when certain"},
+        {n:"Materiality",d:"Only record information significant enough to affect decisions"},
+        {n:"Entity Concept",d:"Business is separate from its owner"},
+        {n:"Historical Cost",d:"Assets recorded at original purchase price"},
+      ].map(c=>`<div style="background:#f8faff;border-radius:10px;padding:12px 14px;border-left:3px solid #3b82f6"><strong style="font-size:13px;color:#0a1628">${c.n}</strong><p style="font-size:12px;color:#64748b;margin-top:4px">${c.d}</p></div>`).join('')}
+    </div>
+  </div>
+
+  <div class="card animate-in">
+    <h3>🔄 The Accounting Cycle</h3>
+    <div class="cycle-container">
+      ${['1. Identify Transactions','2. Source Documents','3. Journal Entry','4. Post to Ledger','5. Trial Balance','6. Adjustments','7. Financial Statements','8. Close Accounts'].map((s,i)=>`
+        <div class="cycle-step"><div class="step-num">${i+1}</div>${s.replace(/^\d+\. /,'')}</div>
+        ${i<7?'<div class="cycle-arrow">→</div>':''}
+      `).join('')}
+    </div>
+    <div class="info-box gold" style="margin-top:12px">
+      <h4>💡 Key Point</h4>
+      <p style="font-size:13px">The accounting cycle repeats every accounting period (monthly, quarterly, or annually). Each step builds on the previous one — accuracy at each stage is critical!</p>
+    </div>
+  </div>`;
+}
+
+function contentT2(){
+  return `
+  <div class="def-box animate-in">
+    <div class="def-label">📖 Definition</div>
+    <p>A <strong>Cash Book</strong> is a special journal used to record all <em>cash receipts</em> and <em>cash payments</em>, including bank transactions. It serves as both a journal and a ledger account for cash.</p>
+  </div>
+
+  <div class="card animate-in">
+    <h3>📋 Types of Cash Book</h3>
+    <div class="grid-3" style="margin-top:12px">
+      <div class="info-box blue" style="margin:0"><h4>Single Column</h4><p style="font-size:13px">Only cash transactions recorded. One amount column each side.</p></div>
+      <div class="info-box green" style="margin:0"><h4>Double Column</h4><p style="font-size:13px">Cash AND bank columns on each side. Most common format.</p></div>
+      <div class="info-box purple" style="margin:0"><h4>Triple Column</h4><p style="font-size:13px">Cash, bank, AND discount columns. Most complete format.</p></div>
+    </div>
+  </div>
+
+  <div class="card animate-in">
+    <h3>📄 Cash Book Format (Double Column)</h3>
+    <div class="ledger-wrapper">
+    <table class="ledger">
+      <thead>
+        <tr><th colspan="5" class="acc-title">CASH BOOK</th></tr>
+        <tr>
+          <th colspan="2" style="text-align:center;background:#22c55e">DR (Receipts)</th>
+          <th style="width:10px;background:#1a3060"></th>
+          <th colspan="2" style="text-align:center;background:#ef4444">CR (Payments)</th>
+        </tr>
+        <tr>
+          <th>Date / Particulars</th><th>Cash (RM)</th>
+          <th style="background:#1a3060"></th>
+          <th>Date / Particulars</th><th>Cash (RM)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Jan 1 – Balance b/d</td><td class="debit">5,000</td><td></td><td>Jan 3 – Purchases</td><td class="credit">1,200</td></tr>
+        <tr><td>Jan 5 – Sales (cash)</td><td class="debit">3,500</td><td></td><td>Jan 7 – Rent paid</td><td class="credit">800</td></tr>
+        <tr><td>Jan 10 – Ali (debtor)</td><td class="debit">1,000</td><td></td><td>Jan 12 – Electricity</td><td class="credit">250</td></tr>
+        <tr><td>Jan 15 – Sales (cash)</td><td class="debit">2,200</td><td></td><td>Jan 20 – Wages</td><td class="credit">1,500</td></tr>
+        <tr><td></td><td></td><td></td><td>Jan 31 – Balance c/d</td><td class="credit">7,950</td></tr>
+        <tfoot><tr><td><strong>TOTAL</strong></td><td><strong>11,700</strong></td><td></td><td><strong>TOTAL</strong></td><td><strong>11,700</strong></td></tr></tfoot>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <div class="grid-2 animate-in">
+    <div class="card">
+      <h3>✅ Receipt Voucher</h3>
+      <div class="doc-template">
+        <div class="doc-header"><h4>RECEIPT VOUCHER</h4><p>Kolej Vokasional Kulim Sdn Bhd</p></div>
+        <div class="doc-body">
+          <div class="doc-field"><label>RV No.</label><span>RV-001</span></div>
+          <div class="doc-field"><label>Date</label><span>1 January 2025</span></div>
+          <div class="doc-field"><label>Received from</label><span>Syarikat Ali Jaya</span></div>
+          <div class="doc-field"><label>Amount</label><span><strong>RM 1,000.00</strong></span></div>
+          <div class="doc-field"><label>Being</label><span>Payment of Invoice INV-045</span></div>
+          <div class="doc-field"><label>Mode</label><span>Cash / Cheque No: ________</span></div>
+          <div class="doc-field"><label>Signature</label><span>_________________________</span></div>
+        </div>
+      </div>
+      <div class="info-box green" style="margin-top:12px"><h4>When to Issue</h4><p style="font-size:13px">Issue a Receipt Voucher every time <strong>cash or cheque is received</strong> from customers, debtors, or any other source.</p></div>
+    </div>
+    <div class="card">
+      <h3>💸 Payment Voucher</h3>
+      <div class="doc-template">
+        <div class="doc-header" style="background:#ef4444"><h4>PAYMENT VOUCHER</h4><p>Kolej Vokasional Kulim Sdn Bhd</p></div>
+        <div class="doc-body">
+          <div class="doc-field"><label>PV No.</label><span>PV-001</span></div>
+          <div class="doc-field"><label>Date</label><span>3 January 2025</span></div>
+          <div class="doc-field"><label>Pay to</label><span>Syarikat Barang Niaga</span></div>
+          <div class="doc-field"><label>Amount</label><span><strong>RM 1,200.00</strong></span></div>
+          <div class="doc-field"><label>Being</label><span>Cash Purchase of goods</span></div>
+          <div class="doc-field"><label>Mode</label><span>Cash / Cheque No: ________</span></div>
+          <div class="doc-field"><label>Approved by</label><span>_________________________</span></div>
+        </div>
+      </div>
+      <div class="info-box red" style="margin-top:12px"><h4>When to Issue</h4><p style="font-size:13px">Issue a Payment Voucher every time <strong>cash or cheque is paid out</strong> to suppliers, creditors, or for any business expense.</p></div>
+    </div>
+  </div>
+
+  <div class="card animate-in">
+    <h3>📁 Related Source Documents</h3>
+    <div class="grid-3" style="margin-top:12px">
+      ${[
+        {d:"Official Receipt","u":"Proof of cash received by a business"},
+        {d:"Cheque","u":"Written order to bank to pay a specified amount"},
+        {d:"Bank Statement","u":"Record of all bank transactions"},
+        {d:"Deposit Slip","u":"Document for depositing cash/cheques into bank"},
+        {d:"Debit Advice","u":"Bank notification of a debit to account"},
+        {d:"Credit Advice","u":"Bank notification of a credit to account"},
+      ].map(x=>`<div style="background:#f0f4ff;border-radius:10px;padding:12px;text-align:center"><strong style="font-size:13px;color:#0a1628;display:block;margin-bottom:4px">${x.d}</strong><p style="font-size:12px;color:#64748b">${x.u}</p></div>`).join('')}
+    </div>
+  </div>`;
+}
+
+function contentT3(){
+  return `
+  <div class="card animate-in">
+    <h3>💵 Cash Sales vs Credit Sales</h3>
+    <div class="grid-2" style="margin-top:12px">
+      <div class="info-box green" style="margin:0"><h4>✅ Cash Sales</h4><p style="font-size:13px">Payment is received <strong>immediately</strong> at the time of sale. Cash or bank increases instantly. Document: <em>Cash Receipt / Till Receipt</em>.</p></div>
+      <div class="info-box blue" style="margin:0"><h4>📋 Credit Sales</h4><p style="font-size:13px">Payment is received <strong>at a future date</strong>. Creates a debtor (trade receivable). Document: <em>Sales Invoice</em>.</p></div>
+    </div>
+  </div>
+
+  <div class="grid-2 animate-in">
+    <div class="card">
+      <h3>🧾 Sales Invoice</h3>
+      <div class="doc-template">
+        <div class="doc-header"><h4>SALES INVOICE</h4><p>Syarikat Maju Jaya Sdn Bhd</p></div>
+        <div class="doc-body">
+          <div class="doc-field"><label>Invoice No.</label><span>INV-2025-001</span></div>
+          <div class="doc-field"><label>Date</label><span>5 January 2025</span></div>
+          <div class="doc-field"><label>Bill To</label><span>Syarikat ABC Sdn Bhd</span></div>
+          <div class="doc-field"><label>Terms</label><span>Net 30 days</span></div>
+          <table class="account-table" style="margin-top:10px">
+            <thead><tr><th>Description</th><th>Qty</th><th>Unit Price</th><th>Total</th></tr></thead>
+            <tbody>
+              <tr><td>Product A</td><td>10</td><td>RM 50</td><td>RM 500</td></tr>
+              <tr><td>Product B</td><td>5</td><td>RM 80</td><td>RM 400</td></tr>
+            </tbody>
+          </table>
+          <div class="doc-total">
+            <span>Sub-total: <strong>RM 900.00</strong></span>
+            <span>SST (6%): <strong>RM 54.00</strong></span>
+            <span>TOTAL: <strong>RM 954.00</strong></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>↩️ Sales Returns – Credit Note</h3>
+      <div class="doc-template">
+        <div class="doc-header" style="background:#f97316"><h4>CREDIT NOTE</h4><p>Syarikat Maju Jaya Sdn Bhd</p></div>
+        <div class="doc-body">
+          <div class="doc-field"><label>CN No.</label><span>CN-2025-001</span></div>
+          <div class="doc-field"><label>Date</label><span>10 January 2025</span></div>
+          <div class="doc-field"><label>Issued To</label><span>Syarikat ABC Sdn Bhd</span></div>
+          <div class="doc-field"><label>Ref Invoice</label><span>INV-2025-001</span></div>
+          <div class="doc-field"><label>Reason</label><span>Damaged goods returned</span></div>
+          <table class="account-table" style="margin-top:10px">
+            <thead><tr><th>Description</th><th>Qty</th><th>Amount</th></tr></thead>
+            <tbody><tr><td>Product A (damaged)</td><td>2</td><td class="credit">RM 100.00</td></tr></tbody>
+          </table>
+          <div class="doc-total"><span>Amount Credited: <strong style="color:#ef4444">RM 100.00</strong></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card animate-in">
+    <h3>📊 Journal Entries for Sales Transactions</h3>
+    <table class="account-table">
+      <thead><tr><th>Transaction</th><th>Debit</th><th>Credit</th><th>Explanation</th></tr></thead>
+      <tbody>
+        <tr><td>Cash Sale</td><td class="debit">Cash / Bank</td><td class="credit">Sales</td><td>Money received immediately</td></tr>
+        <tr><td>Credit Sale</td><td class="debit">Trade Receivables</td><td class="credit">Sales</td><td>Debtor created</td></tr>
+        <tr><td>Sales Return</td><td class="debit">Sales Returns</td><td class="credit">Trade Receivables</td><td>Goods returned by customer</td></tr>
+        <tr><td>Receipt from debtor</td><td class="debit">Cash / Bank</td><td class="credit">Trade Receivables</td><td>Debt settled by customer</td></tr>
+        <tr><td>Discount allowed</td><td class="debit">Discount Allowed</td><td class="credit">Trade Receivables</td><td>Incentive for early payment</td></tr>
+      </tbody>
+    </table>
+  </div>`;
+}
+
+function contentT4(){
+  return `
+  <div class="card animate-in">
+    <h3>📦 Purchase System Overview</h3>
+    <div class="grid-2" style="margin-top:12px">
+      <div class="info-box purple" style="margin:0"><h4>💳 Cash Purchases</h4><p style="font-size:13px">Goods bought and <strong>paid for immediately</strong>. Recorded in the Cash Book. Document: <em>Cash Receipt from supplier</em>.</p></div>
+      <div class="info-box blue" style="margin:0"><h4>📋 Credit Purchases</h4><p style="font-size:13px">Goods bought and paid <strong>at a future date</strong>. Creates a creditor (trade payable). Document: <em>Purchase Invoice</em>.</p></div>
+    </div>
+  </div>
+
+  <div class="grid-2 animate-in">
+    <div class="card">
+      <h3>📋 Purchase Invoice (Received)</h3>
+      <div class="doc-template">
+        <div class="doc-header" style="background:#7c3aed"><h4>PURCHASE INVOICE</h4><p>From: Pembekal Utama Sdn Bhd</p></div>
+        <div class="doc-body">
+          <div class="doc-field"><label>Invoice No.</label><span>PI-2025-088</span></div>
+          <div class="doc-field"><label>Date</label><span>8 January 2025</span></div>
+          <div class="doc-field"><label>To (Our Co.)</label><span>Syarikat Maju Jaya Sdn Bhd</span></div>
+          <div class="doc-field"><label>Terms</label><span>Net 30 days</span></div>
+          <table class="account-table" style="margin-top:10px">
+            <thead><tr><th>Description</th><th>Qty</th><th>Unit Price</th><th>Total</th></tr></thead>
+            <tbody>
+              <tr><td>Raw Material X</td><td>20</td><td>RM 30</td><td>RM 600</td></tr>
+              <tr><td>Raw Material Y</td><td>15</td><td>RM 40</td><td>RM 600</td></tr>
+            </tbody>
+          </table>
+          <div class="doc-total"><span>TOTAL: <strong>RM 1,200.00</strong></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>↩️ Purchase Returns – Debit Note</h3>
+      <div class="doc-template">
+        <div class="doc-header" style="background:#8b5cf6"><h4>DEBIT NOTE</h4><p>Syarikat Maju Jaya Sdn Bhd</p></div>
+        <div class="doc-body">
+          <div class="doc-field"><label>DN No.</label><span>DN-2025-001</span></div>
+          <div class="doc-field"><label>Date</label><span>12 January 2025</span></div>
+          <div class="doc-field"><label>To (Supplier)</label><span>Pembekal Utama Sdn Bhd</span></div>
+          <div class="doc-field"><label>Ref Invoice</label><span>PI-2025-088</span></div>
+          <div class="doc-field"><label>Reason</label><span>Wrong specification received</span></div>
+          <table class="account-table" style="margin-top:10px">
+            <thead><tr><th>Description</th><th>Qty</th><th>Amount</th></tr></thead>
+            <tbody><tr><td>Raw Material X (wrong spec)</td><td>5</td><td class="debit">RM 150.00</td></tr></tbody>
+          </table>
+          <div class="doc-total"><span>Debit Amount: <strong style="color:#22c55e">RM 150.00</strong></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card animate-in">
+    <h3>📊 Journal Entries for Purchase Transactions</h3>
+    <table class="account-table">
+      <thead><tr><th>Transaction</th><th>Debit</th><th>Credit</th></tr></thead>
+      <tbody>
+        <tr><td>Cash Purchase</td><td class="debit">Purchases</td><td class="credit">Cash / Bank</td></tr>
+        <tr><td>Credit Purchase</td><td class="debit">Purchases</td><td class="credit">Trade Payables</td></tr>
+        <tr><td>Purchase Return</td><td class="debit">Trade Payables</td><td class="credit">Purchase Returns</td></tr>
+        <tr><td>Payment to supplier</td><td class="debit">Trade Payables</td><td class="credit">Cash / Bank</td></tr>
+        <tr><td>Discount received</td><td class="debit">Trade Payables</td><td class="credit">Discount Received</td></tr>
+      </tbody>
+    </table>
+  </div>`;
+}
+
+function contentT5(){
+  return `
+  <div class="def-box animate-in">
+    <div class="def-label">📖 Definition</div>
+    <p>A <strong>Ledger</strong> is the principal book of accounts that contains a separate account for every item in the business. It is the final resting place for all financial data after journalising.</p>
+  </div>
+
+  <div class="card animate-in">
+    <h3>📚 Types of Ledger Books</h3>
+    <div class="grid-3" style="margin-top:12px">
+      <div class="info-box blue" style="margin:0"><h4>Sales Ledger</h4><p style="font-size:13px">Contains accounts for all <strong>customers (debtors / trade receivables)</strong>. Tracks who owes us money.</p></div>
+      <div class="info-box purple" style="margin:0"><h4>Purchases Ledger</h4><p style="font-size:13px">Contains accounts for all <strong>suppliers (creditors / trade payables)</strong>. Tracks who we owe money to.</p></div>
+      <div class="info-box green" style="margin:0"><h4>General Ledger</h4><p style="font-size:13px">Contains <strong>all other accounts</strong>: assets, liabilities, capital, revenues, expenses. Also called Nominal Ledger.</p></div>
+    </div>
+  </div>
+
+  <div class="card animate-in">
+    <h3>⚖️ The Double-Entry System</h3>
+    <div class="formula">
+      <div class="eq">Every Debit Entry = Every Credit Entry</div>
+      <p>Assets = Liabilities + Owner's Equity</p>
+    </div>
+    <div class="grid-2" style="margin-top:16px">
+      <div class="info-box blue" style="margin:0"><h4>DEBIT (DR) increases:</h4><p style="font-size:13px">✅ Assets &nbsp;|&nbsp; ✅ Expenses &nbsp;|&nbsp; ✅ Drawings</p></div>
+      <div class="info-box red" style="margin:0"><h4>CREDIT (CR) increases:</h4><p style="font-size:13px">✅ Liabilities &nbsp;|&nbsp; ✅ Capital &nbsp;|&nbsp; ✅ Revenue</p></div>
+    </div>
+  </div>
+
+  <div class="card animate-in">
+    <h3>🔢 Sample T-Accounts</h3>
+    <div class="grid-2" style="margin-top:12px">
+      <div>
+        <div class="t-account">
+          <div class="t-account-header">Cash Account</div>
+          <div class="t-account-body">
+            <div class="t-account-side">
+              <h4 class="dr">DR (Debit)</h4>
+              <div class="t-row"><span>Capital</span><span>RM 10,000</span></div>
+              <div class="t-row"><span>Sales</span><span>RM 3,500</span></div>
+              <div class="t-row"><span>Debtor A</span><span>RM 1,000</span></div>
+              <div class="t-row" style="font-weight:700;border-top:1px solid #e2e8f0;margin-top:6px;padding-top:4px"><span>TOTAL</span><span>RM 14,500</span></div>
+            </div>
+            <div class="t-account-side">
+              <h4 class="cr">CR (Credit)</h4>
+              <div class="t-row"><span>Purchases</span><span>RM 2,000</span></div>
+              <div class="t-row"><span>Rent</span><span>RM 800</span></div>
+              <div class="t-row"><span>Wages</span><span>RM 1,500</span></div>
+              <div class="t-row"><span>Balance c/d</span><span>RM 10,200</span></div>
+              <div class="t-row" style="font-weight:700;border-top:1px solid #e2e8f0;margin-top:6px;padding-top:4px"><span>TOTAL</span><span>RM 14,500</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="t-account">
+          <div class="t-account-header">Sales Account</div>
+          <div class="t-account-body">
+            <div class="t-account-side">
+              <h4 class="dr">DR (Debit)</h4>
+              <div class="t-row"><span>Returns In</span><span>RM 200</span></div>
+              <div class="t-row"><span>Balance c/d</span><span>RM 8,300</span></div>
+              <div class="t-row" style="font-weight:700;border-top:1px solid #e2e8f0;margin-top:6px;padding-top:4px"><span>TOTAL</span><span>RM 8,500</span></div>
+            </div>
+            <div class="t-account-side">
+              <h4 class="cr">CR (Credit)</h4>
+              <div class="t-row"><span>Cash Sales</span><span>RM 3,500</span></div>
+              <div class="t-row"><span>Credit Sales</span><span>RM 5,000</span></div>
+              <div class="t-row" style="font-weight:700;border-top:1px solid #e2e8f0;margin-top:6px;padding-top:4px"><span>TOTAL</span><span>RM 8,500</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function contentT6(){
+  return `
+  <div class="card animate-in">
+    <h3>📓 The First Journal (General Journal)</h3>
+    <div class="def-box"><div class="def-label">📖 Definition</div><p>The <strong>General Journal</strong> is the book of original (prime) entry where transactions are first recorded before being posted to the ledger. Also called the "First Journal".</p></div>
+    <div class="info-box blue" style="margin-top:12px"><h4>Standard Journal Entry Format</h4></div>
+    <table class="account-table" style="margin-top:8px">
+      <thead><tr><th>Date</th><th>Particulars</th><th>Folio (F)</th><th>Debit (RM)</th><th>Credit (RM)</th></tr></thead>
+      <tbody>
+        <tr><td>Jan 1</td><td><strong>Cash</strong><br><em style="font-size:12px;color:#64748b;padding-left:20px">Capital</em><br><em style="font-size:12px;color:#64748b">(Owner invested cash)</em></td><td>CB1<br>GL1</td><td class="debit">10,000</td><td class="credit"><br>10,000</td></tr>
+        <tr><td>Jan 3</td><td><strong>Purchases</strong><br><em style="font-size:12px;color:#64748b;padding-left:20px">Cash</em><br><em style="font-size:12px;color:#64748b">(Cash purchase of goods)</em></td><td>GL2<br>CB1</td><td class="debit">1,500</td><td class="credit"><br>1,500</td></tr>
+        <tr><td>Jan 5</td><td><strong>Trade Receivables – Ali</strong><br><em style="font-size:12px;color:#64748b;padding-left:20px">Sales</em><br><em style="font-size:12px;color:#64748b">(Credit sale to Ali)</em></td><td>SL1<br>GL3</td><td class="debit">2,000</td><td class="credit"><br>2,000</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card animate-in">
+    <h3>🔚 Closing Entries – End of Period</h3>
+    <div class="info-box gold"><h4>💡 Purpose of Closing Entries</h4><p style="font-size:13px">To <strong>reset all temporary accounts</strong> (revenue, expenses, drawings) to zero at year-end, so the next period starts fresh. Permanent accounts (assets, liabilities, capital) are NOT closed.</p></div>
+    <table class="account-table" style="margin-top:12px">
+      <thead><tr><th>Closing Entry</th><th>Debit</th><th>Credit</th></tr></thead>
+      <tbody>
+        <tr><td>Close Revenue accounts</td><td class="debit">Sales / Revenue</td><td class="credit">Trading A/C or P&L</td></tr>
+        <tr><td>Close Purchases</td><td class="debit">Trading A/C</td><td class="credit">Purchases</td></tr>
+        <tr><td>Close Expense accounts</td><td class="debit">Profit & Loss A/C</td><td class="credit">Expenses (Rent, Wages…)</td></tr>
+        <tr><td>Transfer Net Profit to Capital</td><td class="debit">Profit & Loss A/C</td><td class="credit">Capital</td></tr>
+        <tr><td>Close Drawings</td><td class="debit">Capital</td><td class="credit">Drawings</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card animate-in">
+    <h3>📮 Posting to General Ledger</h3>
+    <div class="cycle-container">
+      ${['Source Document','Journal Entry','Post to Ledger Account','Calculate Balance','Extract to Trial Balance'].map((s,i)=>`
+        <div class="cycle-step"><div class="step-num">${i+1}</div>${s}</div>
+        ${i<4?'<div class="cycle-arrow">→</div>':''}
+      `).join('')}
+    </div>
+  </div>`;
+}
+
+function contentT7(){
+  return `
+  <div class="def-box animate-in">
+    <div class="def-label">📖 Definition</div>
+    <p>A <strong>Trial Balance</strong> is a list of all ledger account balances (debit and credit) at a specific date, prepared to check the arithmetic accuracy of the double-entry bookkeeping.</p>
+  </div>
+
+  <div class="card animate-in">
+    <h3>📊 Sample Trial Balance</h3>
+    <div class="doc-template">
+      <div class="doc-header"><h4>TRIAL BALANCE</h4><p>Syarikat Maju Jaya Sdn Bhd &nbsp;|&nbsp; As at 31 December 2024</p></div>
+      <div class="doc-body" style="padding:0">
+        <table class="account-table" style="margin:0">
+          <thead><tr><th>Account Name</th><th style="text-align:right">Debit (RM)</th><th style="text-align:right">Credit (RM)</th></tr></thead>
+          <tbody>
+            <tr><td>Capital</td><td></td><td class="credit" style="text-align:right">50,000</td></tr>
+            <tr><td>Drawings</td><td class="debit" style="text-align:right">5,000</td><td></td></tr>
+            <tr><td>Land & Building</td><td class="debit" style="text-align:right">30,000</td><td></td></tr>
+            <tr><td>Furniture & Fittings</td><td class="debit" style="text-align:right">8,000</td><td></td></tr>
+            <tr><td>Inventory (Opening)</td><td class="debit" style="text-align:right">4,000</td><td></td></tr>
+            <tr><td>Trade Receivables</td><td class="debit" style="text-align:right">12,000</td><td></td></tr>
+            <tr><td>Cash at Bank</td><td class="debit" style="text-align:right">7,200</td><td></td></tr>
+            <tr><td>Sales</td><td></td><td class="credit" style="text-align:right">80,000</td></tr>
+            <tr><td>Purchases</td><td class="debit" style="text-align:right">45,000</td><td></td></tr>
+            <tr><td>Sales Returns</td><td class="debit" style="text-align:right">1,500</td><td></td></tr>
+            <tr><td>Purchase Returns</td><td></td><td class="credit" style="text-align:right">2,000</td></tr>
+            <tr><td>Trade Payables</td><td></td><td class="credit" style="text-align:right">9,000</td></tr>
+            <tr><td>Rent Expense</td><td class="debit" style="text-align:right">6,000</td><td></td></tr>
+            <tr><td>Wages & Salaries</td><td class="debit" style="text-align:right">18,000</td><td></td></tr>
+            <tr><td>Electricity</td><td class="debit" style="text-align:right">1,800</td><td></td></tr>
+            <tr><td>Insurance</td><td class="debit" style="text-align:right">1,500</td><td></td></tr>
+            <tr><td>Loan (Bank)</td><td></td><td class="credit" style="text-align:right">20,000</td></tr>
+            <tr><td>Bank Interest Received</td><td></td><td class="credit" style="text-align:right">1,000</td></tr>
+            <tr><td>Discount Allowed</td><td class="debit" style="text-align:right">500</td><td></td></tr>
+            <tr><td>Discount Received</td><td></td><td class="credit" style="text-align:right">500</td></tr>
+          </tbody>
+          <tfoot>
+            <tr><td>TOTAL</td><td style="text-align:right;background:#dcfce7;color:#15803d;font-weight:800">RM 140,500</td><td style="text-align:right;background:#dcfce7;color:#15803d;font-weight:800">RM 140,500 ✅</td></tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="card animate-in">
+    <h3>⚠️ Errors Revealed vs NOT Revealed by Trial Balance</h3>
+    <div class="grid-2" style="margin-top:12px">
+      <div class="info-box green" style="margin:0"><h4>✅ REVEALED (Trial Balance disagrees)</h4><p style="font-size:13px">• Arithmetic/casting errors<br>• Posting wrong amount to ledger<br>• Posting to only one side<br>• Extracting wrong balance</p></div>
+      <div class="info-box red" style="margin:0"><h4>❌ NOT REVEALED (Trial Balance still agrees)</h4><p style="font-size:13px">• Error of omission (transaction not recorded)<br>• Error of commission (posted to wrong account)<br>• Error of principle (wrong account type)<br>• Compensating errors<br>• Complete reversal of entries</p></div>
+    </div>
+  </div>`;
+}
+
+function contentT8(){
+  return `
+  <div class="card animate-in">
+    <h3>📐 Key Formulas – Income Statement Components</h3>
+    <div class="formula"><div class="eq">Net Sales = Gross Sales − Sales Returns − Discount Allowed</div></div>
+    <div class="formula"><div class="eq">Net Purchases = Gross Purchases − Purchase Returns − Discount Received + Carriage Inwards</div></div>
+    <div class="formula"><div class="eq">Cost of Goods Sold (COGS) = Opening Stock + Net Purchases − Closing Stock</div></div>
+    <div class="formula"><div class="eq">Gross Profit = Net Sales − Cost of Goods Sold</div></div>
+    <div class="formula"><div class="eq">Net Profit = Gross Profit + Other Income − Expenses</div></div>
+  </div>
+
+  <div class="card animate-in">
+    <h3>📋 Revenue Income vs Revenue Expenses vs Capital Items</h3>
+    <div class="grid-3" style="margin-top:12px">
+      <div class="info-box green" style="margin:0"><h4>Revenue Income</h4><p style="font-size:13px">• Sales revenue<br>• Discount received<br>• Rent received<br>• Interest received<br>• Commission received</p></div>
+      <div class="info-box red" style="margin:0"><h4>Revenue Expenses</h4><p style="font-size:13px">• Wages & salaries<br>• Rent paid<br>• Electricity & utilities<br>• Advertising<br>• Carriage outwards</p></div>
+      <div class="info-box blue" style="margin:0"><h4>Capital Items (Balance Sheet)</h4><p style="font-size:13px">• Purchase of machinery<br>• Building acquisition<br>• Long-term investments<br>• Vehicles purchased</p></div>
+    </div>
+  </div>
+
+  <div class="card animate-in">
+    <h3>🧮 Worked Example – Calculating COGS</h3>
+    <table class="account-table">
+      <thead><tr><th>Item</th><th style="text-align:right">RM</th><th style="text-align:right">RM</th></tr></thead>
+      <tbody>
+        <tr><td>Opening Stock (1 Jan 2024)</td><td></td><td class="debit" style="text-align:right">4,000</td></tr>
+        <tr><td>Add: Gross Purchases</td><td class="debit" style="text-align:right">45,000</td><td></td></tr>
+        <tr><td>Less: Purchase Returns</td><td class="credit" style="text-align:right">(2,000)</td><td></td></tr>
+        <tr><td>Less: Discount Received</td><td class="credit" style="text-align:right">(500)</td><td></td></tr>
+        <tr><td>Add: Carriage Inwards</td><td class="debit" style="text-align:right">300</td><td></td></tr>
+        <tr><td style="padding-left:20px;font-weight:600">Net Purchases</td><td></td><td style="text-align:right;font-weight:600">42,800</td></tr>
+        <tr><td style="padding-left:20px;font-weight:600">Cost of Goods Available for Sale</td><td></td><td style="text-align:right;font-weight:600">46,800</td></tr>
+        <tr><td>Less: Closing Stock (31 Dec 2024)</td><td></td><td class="credit" style="text-align:right">(6,000)</td></tr>
+        <tfoot><tr><td><strong>Cost of Goods Sold</strong></td><td></td><td style="text-align:right"><strong>RM 40,800</strong></td></tr></tfoot>
+      </tbody>
+    </table>
+  </div>`;
+}
+
+function contentT9(){
+  return `
+  <div class="card animate-in">
+    <h3>💹 Complete Income Statement Example</h3>
+    <div class="doc-template">
+      <div class="doc-header"><h4>INCOME STATEMENT</h4><p>Syarikat Maju Jaya Sdn Bhd &nbsp;|&nbsp; For the Year Ended 31 December 2024</p></div>
+      <div class="doc-body" style="padding:0">
+        <table class="account-table" style="margin:0">
+          <thead><tr><th>Particulars</th><th style="text-align:right">RM</th><th style="text-align:right">RM</th></tr></thead>
+          <tbody>
+            <tr><td colspan="3" style="background:#f0f4ff;font-weight:700;color:#0a1628;padding:8px 14px">TRADING ACCOUNT (Gross Profit Section)</td></tr>
+            <tr><td>Sales</td><td></td><td style="text-align:right">80,000</td></tr>
+            <tr><td>Less: Sales Returns</td><td></td><td class="credit" style="text-align:right">(1,500)</td></tr>
+            <tr><td style="font-weight:600;padding-left:20px">Net Sales</td><td></td><td style="text-align:right;font-weight:600">78,500</td></tr>
+            <tr><td>Less: Cost of Goods Sold</td><td></td><td></td></tr>
+            <tr><td style="padding-left:20px">Opening Stock</td><td style="text-align:right">4,000</td><td></td></tr>
+            <tr><td style="padding-left:20px">Add: Net Purchases</td><td style="text-align:right">42,800</td><td></td></tr>
+            <tr><td style="padding-left:20px">Less: Closing Stock</td><td class="credit" style="text-align:right">(6,000)</td><td></td></tr>
+            <tr><td style="padding-left:20px;font-weight:600">COGS</td><td></td><td class="credit" style="text-align:right">(40,800)</td></tr>
+            <tr style="background:#dcfce7"><td><strong>GROSS PROFIT</strong></td><td></td><td style="text-align:right;color:#15803d;font-weight:800">37,700</td></tr>
+            <tr><td colspan="3" style="background:#f0f4ff;font-weight:700;color:#0a1628;padding:8px 14px">PROFIT & LOSS ACCOUNT</td></tr>
+            <tr><td>Add: Other Income</td><td></td><td></td></tr>
+            <tr><td style="padding-left:20px">Bank Interest Received</td><td></td><td style="text-align:right">1,000</td></tr>
+            <tr><td style="padding-left:20px">Discount Received</td><td></td><td style="text-align:right">500</td></tr>
+            <tr><td style="font-weight:600">Less: Operating Expenses</td><td></td><td></td></tr>
+            <tr><td style="padding-left:20px">Wages & Salaries</td><td style="text-align:right">18,000</td><td></td></tr>
+            <tr><td style="padding-left:20px">Rent Expense</td><td style="text-align:right">6,000</td><td></td></tr>
+            <tr><td style="padding-left:20px">Electricity</td><td style="text-align:right">1,800</td><td></td></tr>
+            <tr><td style="padding-left:20px">Insurance</td><td style="text-align:right">1,500</td><td></td></tr>
+            <tr><td style="padding-left:20px">Discount Allowed</td><td style="text-align:right">500</td><td></td></tr>
+            <tr><td style="padding-left:20px;font-weight:600">Total Expenses</td><td></td><td class="credit" style="text-align:right">(27,800)</td></tr>
+            <tfoot><tr><td><strong>NET PROFIT</strong></td><td></td><td style="text-align:right;color:#15803d;font-weight:800">RM 11,400</td></tr></tfoot>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-2 animate-in">
+    <div class="info-box green"><h4>✅ Gross Profit</h4><p style="font-size:13px">Net Sales − COGS = <strong>RM 37,700</strong><br>Positive: Business made a profit on its trading activities.</p></div>
+    <div class="info-box blue"><h4>✅ Net Profit</h4><p style="font-size:13px">Gross Profit + Other Income − Expenses = <strong>RM 11,400</strong><br>Transferred to Capital Account at year-end.</p></div>
+  </div>`;
+}
+
+function contentT10(){
+  return `
+  <div class="card animate-in">
+    <h3>📅 Accrual vs Cash Basis</h3>
+    <div class="grid-2" style="margin-top:12px">
+      <div class="info-box blue" style="margin:0"><h4>Accrual Basis (Recommended)</h4><p style="font-size:13px">Record revenue when <strong>earned</strong> and expenses when <strong>incurred</strong>, regardless of cash flow.</p></div>
+      <div class="info-box gold" style="margin:0"><h4>Cash Basis</h4><p style="font-size:13px">Record revenue when <strong>cash received</strong> and expenses when <strong>cash paid</strong>. Simpler but less accurate.</p></div>
+    </div>
+    <div class="grid-2" style="margin-top:12px">
+      ${[
+        {n:"Accrued Expense",d:"Expense incurred but NOT yet paid → Current Liability in Balance Sheet. E.g., wages owing."},
+        {n:"Prepaid Expense",d:"Expense paid in ADVANCE for future period → Current Asset in Balance Sheet. E.g., prepaid insurance."},
+        {n:"Accrued Revenue",d:"Revenue earned but NOT yet received → Current Asset in Balance Sheet. E.g., accrued rent receivable."},
+        {n:"Deferred Revenue",d:"Revenue received in ADVANCE for future service → Current Liability. E.g., unearned rent."},
+      ].map(x=>`<div class="info-box purple" style="margin:0"><h4>${x.n}</h4><p style="font-size:13px">${x.d}</p></div>`).join('')}
+    </div>
+  </div>
+
+  <div class="card animate-in">
+    <h3>❌ Bad Debts & Provisions</h3>
+    <table class="account-table">
+      <thead><tr><th>Concept</th><th>Journal Entry (DR)</th><th>Journal Entry (CR)</th><th>Balance Sheet Treatment</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Bad Debts Written Off</strong></td><td class="debit">Bad Debts Expense</td><td class="credit">Trade Receivables</td><td>Reduces Trade Receivables</td></tr>
+        <tr><td><strong>Recovered Bad Debts</strong></td><td class="debit">Cash / Bank</td><td class="credit">Bad Debts Recovered (Income)</td><td>Increases Cash; shown as Other Income in P&L</td></tr>
+        <tr><td><strong>Provision for Doubtful Debts (Create)</strong></td><td class="debit">Bad Debt Expense / P&L</td><td class="credit">Provision for Doubtful Debts</td><td>Deducted from Trade Receivables</td></tr>
+        <tr><td><strong>Provision (Increase)</strong></td><td class="debit">P&L (increase amount)</td><td class="credit">Provision for Doubtful Debts</td><td>Higher deduction from receivables</td></tr>
+        <tr><td><strong>Provision (Decrease)</strong></td><td class="debit">Provision for Doubtful Debts</td><td class="credit">P&L (as income)</td><td>Lower deduction from receivables</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card animate-in">
+    <h3>📉 Depreciation Methods</h3>
+    <div class="grid-2" style="margin-top:12px">
+      <div>
+        <div class="info-box blue"><h4>📏 Straight Line Method</h4><p style="font-size:13px">Equal depreciation charged every year.</p></div>
+        <div class="formula"><div class="eq">Annual Depreciation = (Cost − Residual Value) ÷ Useful Life</div></div>
+        <p style="font-size:13px;margin-top:8px"><strong>Example:</strong> Machine cost RM 20,000, residual RM 2,000, life 9 years<br>Annual Dep = (20,000 − 2,000) ÷ 9 = <strong>RM 2,000/year</strong></p>
+      </div>
+      <div>
+        <div class="info-box purple"><h4>📐 Diminishing Balance Method</h4><p style="font-size:13px">Higher depreciation in early years, decreasing over time.</p></div>
+        <div class="formula"><div class="eq">Depreciation = Net Book Value × Rate%</div></div>
+        <table class="account-table" style="font-size:12px">
+          <thead><tr><th>Year</th><th>NBV</th><th>Rate</th><th>Dep</th><th>Closing NBV</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>20,000</td><td>20%</td><td class="credit">4,000</td><td>16,000</td></tr>
+            <tr><td>2</td><td>16,000</td><td>20%</td><td class="credit">3,200</td><td>12,800</td></tr>
+            <tr><td>3</td><td>12,800</td><td>20%</td><td class="credit">2,560</td><td>10,240</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>`;
+}
+
+function contentT11(){
+  return `
+  <div class="def-box animate-in">
+    <div class="def-label">📖 Definition</div>
+    <p>A <strong>Balance Sheet</strong> is a financial statement that shows a business's <em>assets, liabilities, and owner's equity</em> at a <strong>specific point in time</strong>. It reflects the accounting equation: <strong>Assets = Liabilities + Owner's Equity</strong>.</p>
+  </div>
+
+  <div class="card animate-in">
+    <h3>🏦 Complete Balance Sheet Example</h3>
+    <div class="doc-template">
+      <div class="doc-header"><h4>BALANCE SHEET</h4><p>Syarikat Maju Jaya Sdn Bhd &nbsp;|&nbsp; As at 31 December 2024</p></div>
+      <div class="doc-body" style="padding:0">
+        <table class="account-table" style="margin:0">
+          <thead><tr><th>Particulars</th><th style="text-align:right">RM</th><th style="text-align:right">RM</th><th style="text-align:right">RM</th></tr></thead>
+          <tbody>
+            <tr><td colspan="4" style="background:#f0f4ff;font-weight:700;color:#0a1628;padding:8px 14px">NON-CURRENT ASSETS</td></tr>
+            <tr><td style="padding-left:20px">Land & Building (Cost)</td><td style="text-align:right">30,000</td><td></td><td></td></tr>
+            <tr><td style="padding-left:20px">Furniture & Fittings (Cost)</td><td style="text-align:right">8,000</td><td></td><td></td></tr>
+            <tr><td style="padding-left:20px">Less: Accumulated Depreciation</td><td class="credit" style="text-align:right">(2,000)</td><td></td><td></td></tr>
+            <tr><td style="font-weight:600;padding-left:40px">Net Book Value</td><td></td><td style="text-align:right;font-weight:600">6,000</td><td></td></tr>
+            <tr><td style="font-weight:700">Total Non-Current Assets</td><td></td><td></td><td style="text-align:right;font-weight:700">36,000</td></tr>
+            <tr><td colspan="4" style="background:#f0f4ff;font-weight:700;color:#0a1628;padding:8px 14px">CURRENT ASSETS</td></tr>
+            <tr><td style="padding-left:20px">Inventory (Closing Stock)</td><td></td><td style="text-align:right">6,000</td><td></td></tr>
+            <tr><td style="padding-left:20px">Trade Receivables</td><td style="text-align:right">12,000</td><td></td><td></td></tr>
+            <tr><td style="padding-left:20px">Less: Provision for Doubtful Debts</td><td class="credit" style="text-align:right">(600)</td><td></td><td></td></tr>
+            <tr><td style="padding-left:40px">Net Trade Receivables</td><td></td><td style="text-align:right">11,400</td><td></td></tr>
+            <tr><td style="padding-left:20px">Prepaid Expenses</td><td></td><td style="text-align:right">500</td><td></td></tr>
+            <tr><td style="padding-left:20px">Cash at Bank</td><td></td><td style="text-align:right">7,200</td><td></td></tr>
+            <tr><td style="font-weight:700">Total Current Assets</td><td></td><td></td><td style="text-align:right;font-weight:700">25,100</td></tr>
+            <tr style="background:#dcfce7"><td><strong>TOTAL ASSETS</strong></td><td></td><td></td><td style="text-align:right;font-weight:800;color:#15803d">61,100</td></tr>
+            <tr><td colspan="4" style="background:#f0f4ff;font-weight:700;color:#0a1628;padding:8px 14px">OWNER'S EQUITY</td></tr>
+            <tr><td style="padding-left:20px">Capital (Opening)</td><td></td><td style="text-align:right">50,000</td><td></td></tr>
+            <tr><td style="padding-left:20px">Add: Net Profit</td><td></td><td style="text-align:right">11,400</td><td></td></tr>
+            <tr><td style="padding-left:20px">Less: Drawings</td><td></td><td class="credit" style="text-align:right">(5,000)</td><td></td></tr>
+            <tr><td style="font-weight:700">Total Owner's Equity</td><td></td><td></td><td style="text-align:right;font-weight:700">56,400</td></tr>
+            <tr><td colspan="4" style="background:#f0f4ff;font-weight:700;color:#0a1628;padding:8px 14px">LIABILITIES</td></tr>
+            <tr><td style="padding-left:20px">Non-Current: Bank Loan</td><td></td><td></td><td style="text-align:right">3,000</td></tr>
+            <tr><td style="padding-left:20px">Current: Trade Payables</td><td></td><td style="text-align:right">9,000</td><td></td></tr>
+            <tr><td style="padding-left:20px">Current: Accrued Expenses</td><td></td><td style="text-align:right">700</td><td></td></tr>
+            <tr><td style="font-weight:700">Total Current Liabilities</td><td></td><td></td><td style="text-align:right;font-weight:700">9,700</td></tr>
+            <tr><td style="font-weight:700">Total Liabilities</td><td></td><td></td><td style="text-align:right;font-weight:700">12,700</td></tr>
+            <tfoot><tr><td><strong>TOTAL EQUITY & LIABILITIES</strong></td><td></td><td></td><td style="text-align:right;font-weight:800;color:#15803d">RM 69,100</td></tr></tfoot>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="info-box red" style="margin-top:12px"><h4>⚠️ Note – Error in Example</h4><p style="font-size:13px">In a real exam, Total Assets MUST equal Total Equity + Liabilities. Verify your Balance Sheet always balances!</p></div>
+  </div>
+
+  <div class="card animate-in">
+    <h3>💧 Working Capital Calculation</h3>
+    <div class="formula"><div class="eq">Working Capital = Current Assets − Current Liabilities</div><p>RM 25,100 − RM 9,700 = RM 15,400</p></div>
+    <div class="info-box gold" style="margin-top:12px"><h4>💡 Interpretation</h4><p style="font-size:13px">Positive working capital (RM 15,400) means the business has <strong>sufficient short-term assets</strong> to cover short-term liabilities — indicating good liquidity.</p></div>
+  </div>`;
+}
+
+// ============================================================
+// QUIZ ENGINE
+// ============================================================
+function buildQuiz(topicId, topicTitle){
+  const questions = QUIZZES[topicId];
+  let state = {current:0, answers:Array(10).fill(null), submitted:false, score:0};
+
+  function render(){
+    const q = questions[state.current];
+    const answered = state.answers[state.current];
+    return `
+    <div class="quiz-container">
+      <div class="quiz-header">
+        <span style="font-weight:700;font-size:15px">📝 Quiz: ${topicTitle}</span>
+        <div class="quiz-progress"><div class="quiz-progress-fill" style="width:${(state.current+1)/10*100}%"></div></div>
+        <span style="font-size:13px;white-space:nowrap">Q${state.current+1}/10</span>
+      </div>
+      <div class="question-block">
+        <div class="question-text">${state.current+1}. ${q.q}</div>
+        <div class="options">
+          ${q.opts.map((opt,i)=>{
+            let cls='option';
+            if(state.submitted){
+              if(i===q.ans) cls+=' correct';
+              else if(i===answered && answered!==q.ans) cls+=' wrong';
+            } else if(i===answered) cls+=' selected';
+            return `<div class="${cls}" onclick="quizSelect('${topicId}',${i})">
+              <span class="option-letter">${['A','B','C','D'][i]}</span>${opt}
+            </div>`;
+          }).join('')}
+        </div>
+        ${state.submitted && answered!==null?`<div class="info-box ${answered===q.ans?'green':'red'}" style="margin-top:12px"><h4>${answered===q.ans?'✅ Correct!':'❌ Incorrect'}</h4><p style="font-size:13px">The correct answer is: <strong>${q.opts[q.ans]}</strong></p></div>`:''}
+      </div>
+      <div class="quiz-nav">
+        <button class="btn outline" onclick="quizNav('${topicId}',-1)" ${state.current===0?'disabled':''}>← Previous</button>
+        <span style="font-size:13px;color:#64748b">${state.answers.filter(a=>a!==null).length} answered</span>
+        ${state.current<9?
+          `<button class="btn" onclick="quizNav('${topicId}',1)">Next →</button>`:
+          `<button class="btn gold" onclick="quizSubmit('${topicId}')">Submit Quiz ✓</button>`
+        }
+      </div>
+    </div>`;
+  }
+
+  function renderScore(){
+    const pct=Math.round(state.score/10*100);
+    return `<div class="quiz-container"><div class="score-display">
+      <div class="score-circle"><span class="big">${state.score}/10</span><span style="font-size:12px">${pct}%</span></div>
+      <h3 style="margin-bottom:8px">${pct>=80?'🎉 Excellent!':pct>=60?'👍 Good Work':'📚 Keep Studying'}</h3>
+      <p style="color:#64748b;font-size:14px;margin-bottom:20px">${pct>=80?'Outstanding performance! You have mastered this topic.':pct>=60?'Good effort! Review the topics you missed.':'Review the notes carefully and try again.'}</p>
+      <button class="btn gold" onclick="quizReset('${topicId}')">🔄 Try Again</button>
+    </div></div>`;
+  }
+
+  window._quizStates = window._quizStates||{};
+  window._quizStates[topicId]=state;
+  window._quizRenders = window._quizRenders||{};
+  window._quizRenders[topicId]={render,renderScore};
+
+  return render();
+}
+
+window.quizSelect=function(tid,optIdx){
+  const s=window._quizStates[tid];
+  if(s.submitted) return;
+  s.answers[s.current]=optIdx;
+  refreshQuiz(tid);
+};
+window.quizNav=function(tid,dir){
+  const s=window._quizStates[tid];
+  s.current=Math.max(0,Math.min(9,s.current+dir));
+  s.submitted=false;
+  refreshQuiz(tid);
+};
+window.quizSubmit=function(tid){
+  const s=window._quizStates[tid];
+  s.submitted=true;
+  s.score=s.answers.filter((a,i)=>a===QUIZZES[tid][i].ans).length;
+  if(s.current===9 && s.answers.every(a=>a!==null)){
+    refreshQuizScore(tid);
+  } else {
+    refreshQuiz(tid);
+  }
+};
+window.quizReset=function(tid){
+  const s=window._quizStates[tid];
+  s.current=0;s.answers=Array(10).fill(null);s.submitted=false;s.score=0;
+  refreshQuiz(tid);
+};
+function refreshQuiz(tid){
+  const el=document.getElementById('quiz-area-'+tid);
+  if(el) el.innerHTML=window._quizRenders[tid].render();
+}
+function refreshQuizScore(tid){
+  const el=document.getElementById('quiz-area-'+tid);
+  if(el) el.innerHTML=window._quizRenders[tid].renderScore();
+}
+
+// ============================================================
+// CROSSWORD ENGINE
+// ============================================================
+function buildCrossword(topicId){
+  const data=CROSSWORDS[topicId];
+  if(!data) return buildSimpleCrossword(topicId);
+  const ans={};
+  data.across.forEach(c=>{for(let i=0;i<c.len;i++) ans[`${c.row}-${c.col+i}`]=data.grid[c.row][c.col+i]});
+  data.down&&data.down.forEach(c=>{for(let i=0;i<c.len;i++) ans[`${c.row+i}-${c.col}`]=data.grid[c.row+i][c.col]});
+  const W=data.grid[0].length,H=data.grid.length;
+  let cells='';
+  for(let r=0;r<H;r++){
+    for(let c=0;c<W;c++){
+      const key=`${r}-${c}`;
+      const letter=data.grid[r][c];
+      if(letter===' '||letter===undefined){
+        cells+=`<div class="cw-cell black"></div>`;
+      } else {
+        const numEntry=data.across.find(x=>x.row===r&&x.col===c)||data.down&&data.down.find(x=>x.row===r&&x.col===c);
+        cells+=`<div class="cw-cell">${numEntry?`<span class="cw-num">${numEntry.num}</span>`:''}<input maxlength="1" data-key="${key}" data-ans="${letter}" oninput="cwCheck(this)" style="color:var(--text)"></div>`;
+      }
+    }
+  }
+  return `<div style="overflow-x:auto">
+    <div class="crossword-grid" style="grid-template-columns:repeat(${W},36px);margin:0 auto;display:inline-grid">${cells}</div>
+  </div>
+  <div class="clues">
+    <div><strong style="display:block;margin-bottom:8px;color:#0a1628">ACROSS</strong>${data.across.map(c=>`<div class="clue-item"><span class="clue-num">${c.num}</span><span>${c.clue}</span></div>`).join('')}</div>
+    ${data.down?`<div><strong style="display:block;margin-bottom:8px;color:#0a1628">DOWN</strong>${data.down.map(c=>`<div class="clue-item"><span class="clue-num">${c.num}</span><span>${c.clue}</span></div>`).join('')}</div>`:''}
+  </div>
+  <div style="margin-top:12px"><button class="btn outline" onclick="cwReveal()">Reveal Answers</button> <button class="btn" onclick="cwClear()">Clear All</button></div>`;
+}
+
+function buildSimpleCrossword(topicId){
+  const terms={
+    t2:[{word:"CASHBOOK",clue:"Record of all cash receipts and payments"},{word:"VOUCHER",clue:"Document authorising a payment or receipt"},{word:"DEBIT",clue:"Left side entry"},{word:"CREDIT",clue:"Right side entry"},{word:"BALANCE",clue:"Closing amount in an account"}],
+    t3:[{word:"SALES",clue:"Revenue from selling goods"},{word:"INVOICE",clue:"Document sent to customer for credit sales"},{word:"RETURNS",clue:"Goods sent back by customer"},{word:"DEBTOR",clue:"Customer who owes money"},{word:"RECEIPT",clue:"Document confirming cash received"}],
+    t4:[{word:"PURCHASE",clue:"Buying of goods for resale"},{word:"CREDITOR",clue:"Supplier owed money"},{word:"DEBITNOTE",clue:"Document sent when goods are returned to supplier"},{word:"SUPPLIER",clue:"Business that provides goods"},{word:"STOCK",clue:"Unsold inventory"}],
+    t5:[{word:"LEDGER",clue:"Book of all individual accounts"},{word:"POSTING",clue:"Transferring from journal to ledger"},{word:"DOUBLEENTRY",clue:"System where every transaction has two sides"},{word:"ASSET",clue:"Resource owned by business"},{word:"LIABILITY",clue:"Amount owed by business"}],
+    t6:[{word:"JOURNAL",clue:"First book of entry"},{word:"CLOSING",clue:"Entries to reset temporary accounts"},{word:"POSTING",clue:"Transferring journal data to ledger"},{word:"PROFIT",clue:"Revenue exceeds expenses"},{word:"DRAWINGS",clue:"Owner's withdrawals from business"}],
+    t7:[{word:"TRIALBALANCE",clue:"List of all ledger balances"},{word:"DEBIT",clue:"Left side; assets and expenses"},{word:"CREDIT",clue:"Right side; liabilities and revenue"},{word:"AGREEMENT",clue:"When trial balance totals are equal"},{word:"ERROR",clue:"Mistake in recording transactions"}],
+    t8:[{word:"COGS",clue:"Cost of Goods Sold"},{word:"GROSSPROFIT",clue:"Net Sales minus COGS"},{word:"NETSALES",clue:"Sales minus returns and discounts"},{word:"REVENUE",clue:"Income from business activities"},{word:"EXPENSE",clue:"Cost incurred to earn revenue"}],
+    t9:[{word:"NETPROFIT",clue:"Gross profit minus expenses"},{word:"GROSSLOSS",clue:"When COGS exceeds Net Sales"},{word:"TRADING",clue:"Section of income statement showing gross profit"},{word:"INCOME",clue:"Money earned by the business"},{word:"STATEMENT",clue:"Formal financial report"}],
+    t10:[{word:"ACCRUAL",clue:"Expense incurred but not yet paid"},{word:"PREPAID",clue:"Expense paid in advance"},{word:"BADDEBT",clue:"Irrecoverable amount from debtor"},{word:"DEPRECIATION",clue:"Reduction in asset value over time"},{word:"PROVISION",clue:"Amount set aside for anticipated loss"}],
+    t11:[{word:"ASSET",clue:"Resource owned by business"},{word:"LIABILITY",clue:"Obligation owed by business"},{word:"EQUITY",clue:"Owner's stake in the business"},{word:"WORKING",clue:"___ Capital = Current Assets − Current Liabilities"},{word:"BALANCE",clue:"___ Sheet – financial position statement"}],
+  };
+  const pairs=terms[topicId]||[];
+  return `<div class="info-box blue"><h4>📝 Word Fill Exercise</h4><p style="font-size:13px">Fill in the correct accounting term for each clue below.</p></div>
+  <div style="margin-top:16px">${pairs.map((p,i)=>`
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;padding:10px 14px;background:#f8faff;border-radius:10px">
+      <span style="font-weight:700;color:#0a1628;min-width:24px">${i+1}.</span>
+      <span style="flex:1;font-size:14px">${p.clue}</span>
+      <input type="text" placeholder="Answer…" style="border:2px solid #e2e8f0;border-radius:8px;padding:6px 10px;font-size:13px;font-family:inherit;width:160px;text-transform:uppercase" 
+        oninput="this.style.borderColor=this.value.replace(/ /g,'').toUpperCase()==='${p.word}'?'#22c55e':'#e2e8f0';this.style.background=this.value.replace(/ /g,'').toUpperCase()==='${p.word}'?'#dcfce7':'#fff'">
+    </div>
+  `).join('')}</div>`;
+}
+
+window.cwCheck=function(input){
+  const ans=input.dataset.ans;
+  input.className=input.value.toUpperCase()===ans?'correct':'';
+};
+window.cwReveal=function(){
+  document.querySelectorAll('.cw-cell input').forEach(i=>{i.value=i.dataset.ans;i.className='correct'});
+};
+window.cwClear=function(){
+  document.querySelectorAll('.cw-cell input').forEach(i=>{i.value='';i.className=''});
+};
+
+// ============================================================
+// MATCHING ENGINE
+// ============================================================
+function buildMatching(topicId){
+  const mq = MATCHING[topicId];
+  if(!mq){
+    // Generic matching for topics without specific data
+    const genericPairs={
+      t2:[{term:"Receipt Voucher",def:"Cash received document"},{term:"Payment Voucher",def:"Cash paid document"},{term:"Cash Book",def:"Records cash in/out"},{term:"Petty Cash",def:"Small everyday expenses"},{term:"Bank Statement",def:"Bank transaction record"}],
+      t3:[{term:"Cash Sales",def:"Payment at time of sale"},{term:"Credit Sales",def:"Payment at future date"},{term:"Sales Invoice",def:"Sent to customer for credit"},{term:"Credit Note",def:"Issued for sales returns"},{term:"Delivery Order",def:"Confirms goods dispatched"}],
+      t4:[{term:"Purchase Order",def:"Request to buy goods"},{term:"Debit Note",def:"Sent when returning goods to supplier"},{term:"Goods Received Note",def:"Confirms receipt of goods"},{term:"Trade Payables",def:"Amounts owed to suppliers"},{term:"Purchase Returns",def:"Returns Outwards"}],
+      t6:[{term:"General Journal",def:"First book of entry"},{term:"Closing Entry",def:"Resets temporary accounts"},{term:"Posting",def:"Transfer from journal to ledger"},{term:"Revenue Account",def:"Closed at period end"},{term:"Asset Account",def:"Not closed at period end"}],
+      t7:[{term:"Debit Balance",def:"Assets and expenses"},{term:"Credit Balance",def:"Liabilities and revenue"},{term:"Error of Omission",def:"Not revealed by trial balance"},{term:"Casting Error",def:"Revealed by trial balance"},{term:"Trial Balance",def:"Check arithmetic accuracy"}],
+      t8:[{term:"Net Sales",def:"Gross Sales minus returns"},{term:"COGS",def:"Opening Stock + Purchases − Closing"},{term:"Gross Profit",def:"Net Sales minus COGS"},{term:"Carriage Inwards",def:"Added to purchases"},{term:"Carriage Outwards",def:"Selling expense in P&L"}],
+      t9:[{term:"Trading Account",def:"Shows gross profit"},{term:"P&L Account",def:"Shows net profit"},{term:"Gross Profit",def:"Net Sales − COGS"},{term:"Net Profit",def:"Added to Capital"},{term:"Net Loss",def:"Deducted from Capital"}],
+      t10:[{term:"Accrued Expense",def:"Current Liability"},{term:"Prepaid Expense",def:"Current Asset"},{term:"Bad Debt",def:"Written off as expense"},{term:"Straight Line",def:"Equal depreciation yearly"},{term:"Diminishing Balance",def:"Higher early depreciation"}],
+      t11:[{term:"Non-Current Assets",def:"Held more than one year"},{term:"Current Assets",def:"Converted to cash within a year"},{term:"Current Liabilities",def:"Due within one year"},{term:"Working Capital",def:"Current Assets − Current Liabilities"},{term:"Owner's Equity",def:"Capital + Net Profit − Drawings"}],
+    };
+    const pairs = genericPairs[topicId]||[];
+    if(!pairs.length) return '<p>Matching exercise not available.</p>';
+    return buildMatchingUI({title:"Match the Term to its Definition",pairs});
+  }
+  return buildMatchingUI(mq);
+}
+
+function buildMatchingUI(mq){
+  const n=mq.pairs.length;
+  const termIds=mq.pairs.map((_,i)=>`term-${i}`);
+  const defIds=mq.pairs.map((_,i)=>`def-${i}`);
+  // Shuffle defs
+  const shuffleIdx=[...Array(n).keys()].sort(()=>Math.random()-.5);
+
+  let matchState={selected:null,selectedType:null,matched:{}};
+  window._matchState=matchState;
+
+  const colors=['#3b82f6','#22c55e','#f97316','#7c3aed','#ec4899'];
+
+  function render(){
+    return `<div class="card" style="margin-bottom:0">
+      <h3>🔗 ${mq.title}</h3>
+      <p style="font-size:13px;color:#64748b;margin-bottom:16px">Click a term, then click its matching definition to connect them.</p>
+      <div class="matching-cols" id="match-cols">
+        <div id="terms-col">${mq.pairs.map((p,i)=>{
+          const matched=matchState.matched[i]!==undefined;
+          const sel=matchState.selected===i&&matchState.selectedType==='term';
+          return `<div class="match-item ${matched?'matched':sel?'selected':''}" onclick="matchClick('term',${i})" id="term-${i}" style="${matched?`border-color:${colors[i%colors.length]};background:${colors[i%colors.length]}18`:''}">${p.term}<div class="match-dot left" style="${matched?`background:${colors[i%colors.length]}`:''}" id="dot-term-${i}"></div></div>`;
+        }).join('')}</div>
+        <div id="defs-col">${shuffleIdx.map((si)=>{
+          const p=mq.pairs[si];
+          const matched=Object.values(matchState.matched).includes(si);
+          const matchedTermIdx=matched?Object.keys(matchState.matched).find(k=>matchState.matched[k]===si):null;
+          const sel=matchState.selected===si&&matchState.selectedType==='def';
+          return `<div class="match-item ${matched?'matched':sel?'selected':''}" onclick="matchClick('def',${si})" id="def-${si}" style="${matched?`border-color:${colors[matchedTermIdx%colors.length]};background:${colors[matchedTermIdx%colors.length]}18`:''}">${p.def}<div class="match-dot right" id="dot-def-${si}"></div></div>`;
+        }).join('')}</div>
+      </div>
+      <div style="margin-top:12px;display:flex;gap:10px"><button class="btn outline" onclick="matchReset()">Reset</button><span id="match-score" style="display:flex;align-items:center;font-size:13px;color:#64748b">${Object.keys(matchState.matched).length}/${n} matched</span></div>
+    </div>`;
+  }
+
+  window.matchClick=function(type,idx){
+    const ms=window._matchState;
+    if(type==='term'){
+      if(ms.matched[idx]!==undefined) return;
+      ms.selected=idx;ms.selectedType='term';
+    } else {
+      if(Object.values(ms.matched).includes(idx)) return;
+      if(ms.selectedType==='term'&&ms.selected!==null){
+        ms.matched[ms.selected]=idx;
+        ms.selected=null;ms.selectedType=null;
+      } else {
+        ms.selected=idx;ms.selectedType='def';
+      }
+    }
+    const el=document.getElementById('match-area-'+window._matchTopicId);
+    if(el) el.innerHTML=render();
+    document.getElementById('match-score').textContent=`${Object.keys(ms.matched).length}/${n} matched`;
+    if(Object.keys(ms.matched).length===n){
+      setTimeout(()=>{
+        const el2=document.getElementById('match-area-'+window._matchTopicId);
+        if(el2) el2.innerHTML=`<div class="info-box green"><h4>🎉 Perfect Match!</h4><p style="font-size:13px">You matched all ${n} pairs correctly! Excellent work!</p></div>${render()}`;
+      },300);
+    }
+  };
+  window.matchReset=function(){
+    window._matchState={selected:null,selectedType:null,matched:{}};
+    const el=document.getElementById('match-area-'+window._matchTopicId);
+    if(el) el.innerHTML=render();
+  };
+  return render();
+}
+
+// ============================================================
+// RENDER SYSTEM
+// ============================================================
+function renderSidebar(){
+  const sb=document.getElementById('sidebar');
+  sb.innerHTML=TOPICS.map(t=>`
+    <div class="sidebar-section">
+      <button class="topic-btn" onclick="showTopic('${t.id}')" id="nav-${t.id}">
+        <span class="topic-icon" style="background:${t.color}20;font-size:16px">${t.icon}</span>
+        <span style="flex:1"><span class="topic-num">${t.num}</span> ${t.title}</span>
+      </button>
+    </div>
+  `).join('');
+}
+
+function renderTopNav(){
+  const nav=document.getElementById('topNav');
+  nav.innerHTML=TOPICS.map(t=>`<button class="nav-btn" onclick="showTopic('${t.id}')" id="tnav-${t.id}">${t.num}</button>`).join('');
+}
+
+function renderAllTopics(){
+  const mc=document.getElementById('mainContent');
+  mc.innerHTML=TOPICS.map(t=>`
+    <div class="topic-page" id="page-${t.id}">
+      <div class="topic-header" data-icon="${t.icon}">
+        <div class="badge">${t.num} ${t.title}</div>
+        <h2>${t.title}</h2>
+        <p>${t.sub}</p>
+      </div>
+      <div class="tab-bar">
+        <button class="tab active" onclick="switchTab('${t.id}','notes',this)">📖 Notes</button>
+        <button class="tab" onclick="switchTab('${t.id}','quiz',this)">📝 Quiz</button>
+        <button class="tab" onclick="switchTab('${t.id}','crossword',this)">🔤 Word Exercise</button>
+        <button class="tab" onclick="switchTab('${t.id}','matching',this)">🔗 Matching</button>
+      </div>
+      <div class="tab-content active" id="tab-${t.id}-notes">${topicContent(t.id)}</div>
+      <div class="tab-content" id="tab-${t.id}-quiz"><div id="quiz-area-${t.id}">${buildQuiz(t.id,t.title)}</div></div>
+      <div class="tab-content" id="tab-${t.id}-crossword"><div class="card">${buildCrossword(t.id)}</div></div>
+      <div class="tab-content" id="tab-${t.id}-matching"><div id="match-area-${t.id}"></div></div>
+    </div>
+  `).join('');
+}
+
+window.switchTab=function(topicId,tab,btn){
+  document.querySelectorAll(`#page-${topicId} .tab`).forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll(`#page-${topicId} .tab-content`).forEach(c=>c.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(`tab-${topicId}-${tab}`).classList.add('active');
+  if(tab==='matching'){
+    window._matchTopicId=topicId;
+    const el=document.getElementById('match-area-'+topicId);
+    if(el && !el.innerHTML.trim()){
+      el.innerHTML=buildMatching(topicId);
+    }
+  }
+};
+
+window.showTopic=function(id){
+  document.querySelectorAll('.topic-page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.topic-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  document.getElementById('nav-'+id)&&document.getElementById('nav-'+id).classList.add('active');
+  document.getElementById('tnav-'+id)&&document.getElementById('tnav-'+id).classList.add('active');
+  document.getElementById('mainContent').scrollTop=0;
+  window.scrollTo(0,0);
+};
+
+// INIT
+renderSidebar();
+renderTopNav();
+renderAllTopics();
+showTopic('t1');
+</script>
+</body>
+</html>
